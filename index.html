@@ -1,0 +1,2593 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>Экзамен 9В — Физика & Биология</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0c0f14;
+      --s1: #141820;
+      --s2: #1c2230;
+      --s3: #242d3d;
+      --phy: #38bdf8;
+      --phy-d: rgba(56, 189, 248, .12);
+      --phy-b: rgba(56, 189, 248, .25);
+      --bio: #4ade80;
+      --bio-d: rgba(74, 222, 128, .10);
+      --bio-b: rgba(74, 222, 128, .22);
+      --amb: #fbbf24;
+      --amb-d: rgba(251, 191, 36, .10);
+      --amb-b: rgba(251, 191, 36, .25);
+      --lit: #f472b6;
+      --lit-d: rgba(244, 114, 182, .10);
+      --lit-b: rgba(244, 114, 182, .25);
+      --red: #f87171;
+      --red-d: rgba(248, 113, 113, .10);
+      --text: #dde4ec;
+      --muted: #6b7d8f;
+      --white: #f0f6ff;
+      --border: rgba(255, 255, 255, .06);
+      --card-hover: rgba(255, 255, 255, .03);
+      --shadow: 0 8px 32px rgba(0, 0, 0, .4);
+    }
+
+    [data-theme="light"] {
+      --bg: #f0f4f8;
+      --s1: #fff;
+      --s2: #e8edf5;
+      --s3: #d8e0ec;
+      --text: #1a2333;
+      --muted: #6b7d96;
+      --white: #0f1923;
+      --border: rgba(0, 0, 0, .08);
+      --card-hover: rgba(0, 0, 0, .02);
+      --shadow: 0 4px 20px rgba(0, 0, 0, .1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Outfit', sans-serif;
+      min-height: 100vh;
+      font-size: 15px;
+    }
+
+    /* ── TOP BAR ── */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--s1);
+      border-bottom: 1px solid var(--border);
+      padding: 0 16px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--white);
+      margin-right: auto;
+      letter-spacing: -.5px;
+    }
+
+    .logo span {
+      color: var(--phy);
+    }
+
+    .theme-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--s2);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      transition: all .2s;
+    }
+
+    .theme-btn:hover {
+      background: var(--s3);
+    }
+
+    .topbar-sch-btn {
+      padding: 7px 13px;
+      border-radius: 10px;
+      background: var(--amb-d);
+      border: 1.5px solid var(--amb-b);
+      color: var(--amb);
+      font-family: 'Outfit', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .2s;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .topbar-sch-btn:hover {
+      background: rgba(251, 191, 36, .2);
+    }
+
+    /* ── SUBJECT PILLS (top nav) ── */
+    .subj-nav {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 12px 16px 0;
+      scrollbar-width: none;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .subj-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .subj-btn {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1.5px solid var(--border);
+      background: var(--s1);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all .2s;
+    }
+
+    .subj-btn.active[data-s="physics"] {
+      background: var(--phy-d);
+      border-color: var(--phy-b);
+      color: var(--phy);
+    }
+
+    .subj-btn.active[data-s="biology"] {
+      background: var(--bio-d);
+      border-color: var(--bio-b);
+      color: var(--bio);
+    }
+
+    .subj-btn.active[data-s="schedule"] {
+      background: var(--amb-d);
+      border-color: var(--amb-b);
+      color: var(--amb);
+    }
+
+    .subj-btn.active[data-s="literature"] {
+      background: var(--lit-d);
+      border-color: var(--lit-b);
+      color: var(--lit);
+    }
+
+    .subj-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    /* ── SECTIONS ── */
+    .section {
+      display: none;
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 16px 16px 100px;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    /* ── COUNTDOWN CARDS ── */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .cd-card {
+      background: var(--s1);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cd-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+    }
+
+    .cd-bio::before {
+      background: linear-gradient(90deg, var(--bio), transparent);
+    }
+
+    .cd-phy::before {
+      background: linear-gradient(90deg, var(--phy), transparent);
+    }
+
+    .cd-subject {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .cd-bio .cd-subject {
+      color: var(--bio);
+    }
+
+    .cd-phy .cd-subject {
+      color: var(--phy);
+    }
+
+    .cd-date {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .cd-timer {
+      display: flex;
+      gap: 6px;
+    }
+
+    .cd-unit {
+      text-align: center;
+      flex: 1;
+    }
+
+    .cd-val {
+      font-size: clamp(1.1rem, 4vw, 1.5rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .cd-lbl {
+      font-size: 9px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      margin-top: 2px;
+    }
+
+    /* ── HERO ── */
+    .hero-small {
+      padding: 16px 0 12px;
+    }
+
+    .hero-small h1 {
+      font-size: clamp(1.5rem, 5vw, 2.2rem);
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -.5px;
+      margin-bottom: 4px;
+    }
+
+    .hero-small p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* ── PROGRESS ── */
+    .prog-wrap {
+      background: var(--s1);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .prog-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .prog-label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .prog-pct {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .prog-track {
+      height: 5px;
+      background: var(--s2);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .prog-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width .5s ease;
+    }
+
+    .stats-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .stat-mini {
+      flex: 1;
+      text-align: center;
+      background: var(--s2);
+      border-radius: 10px;
+      padding: 8px 4px;
+    }
+
+    .stat-val {
+      font-size: 1.1rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .stat-lbl {
+      font-size: 9px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      margin-top: 2px;
+    }
+
+    /* ── SEARCH & FILTER ── */
+    .search-wrap {
+      position: relative;
+      margin-bottom: 10px;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      background: var(--s1);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      font-family: 'Outfit', sans-serif;
+      font-size: 14px;
+      padding: 12px 14px 12px 40px;
+      border-radius: 12px;
+      outline: none;
+      transition: border-color .2s;
+    }
+
+    .search-wrap input:focus {
+      border-color: var(--phy);
+    }
+
+    [data-theme="light"] .search-wrap input:focus {
+      border-color: var(--bio);
+    }
+
+    .search-wrap input::placeholder {
+      color: var(--muted);
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .chip {
+      padding: 7px 13px;
+      border-radius: 9px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      border: 1.5px solid var(--border);
+      background: var(--s1);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all .2s;
+      white-space: nowrap;
+    }
+
+    .chip:hover {
+      border-color: rgba(255, 255, 255, .15);
+      color: var(--text);
+    }
+
+    .chip.active.pc {
+      background: var(--phy-d);
+      border-color: var(--phy-b);
+      color: var(--phy);
+    }
+
+    .chip.active.bc {
+      background: var(--bio-d);
+      border-color: var(--bio-b);
+      color: var(--bio);
+    }
+
+    /* ── TICKET SELECTOR ── */
+    .ticket-sel {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .t-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1.5px solid var(--border);
+      background: var(--s1);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all .15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .t-btn:hover {
+      border-color: rgba(255, 255, 255, .2);
+      color: var(--text);
+    }
+
+    .t-btn.selected.pc {
+      background: var(--phy-d);
+      border-color: var(--phy-b);
+      color: var(--phy);
+    }
+
+    .t-btn.selected.bc {
+      background: var(--bio-d);
+      border-color: var(--bio-b);
+      color: var(--bio);
+    }
+
+    .t-btn.done-mark {
+      opacity: .4;
+    }
+
+    .sel-label {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    /* ── CARDS ── */
+    .cards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card {
+      background: var(--s1);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all .2s;
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow);
+      border-color: rgba(255, 255, 255, .12);
+    }
+
+    .card.hidden {
+      display: none;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      padding: 14px 16px;
+      gap: 10px;
+    }
+
+    .card-stripe {
+      width: 3px;
+      height: 36px;
+      border-radius: 99px;
+      flex-shrink: 0;
+    }
+
+    .phy .card-stripe {
+      background: var(--phy);
+    }
+
+    .bio .card-stripe {
+      background: var(--bio);
+    }
+
+    .card-id-wrap {
+      flex: 1;
+    }
+
+    .card-num {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .phy .card-num {
+      color: var(--phy);
+    }
+
+    .bio .card-num {
+      color: var(--bio);
+    }
+
+    .card-preview {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 220px;
+    }
+
+    .card-check {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all .2s;
+      background: transparent;
+      flex-shrink: 0;
+    }
+
+    .card-check:hover {
+      border-color: var(--bio);
+      background: var(--bio-d);
+    }
+
+    .card.done .card-check {
+      background: var(--bio-d);
+      border-color: var(--bio);
+    }
+
+    .card-check svg {
+      opacity: 0;
+      transition: .2s;
+    }
+
+    .card.done .card-check svg {
+      opacity: 1;
+    }
+
+    .card-chevron {
+      color: var(--muted);
+      transition: transform .3s;
+      flex-shrink: 0;
+    }
+
+    .card.expanded .card-chevron {
+      transform: rotate(180deg);
+    }
+
+    .card-body {
+      display: none;
+      padding: 0 16px 16px;
+    }
+
+    .card.expanded .card-body {
+      display: block;
+    }
+
+    .qa-block {
+      background: var(--s2);
+      border-radius: 12px;
+      margin-bottom: 8px;
+      overflow: hidden;
+    }
+
+    .qa-head {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 12px 14px;
+    }
+
+    .qa-badge {
+      font-size: 9px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 5px;
+      flex-shrink: 0;
+      margin-top: 1px;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+    }
+
+    .qa-q {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .qa-ans {
+      padding: 0 14px 12px;
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--muted);
+      font-weight: 400;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      margin-top: 0;
+    }
+
+    .badge1.pc {
+      background: var(--phy-d);
+      color: var(--phy);
+      border: 1px solid var(--phy-b);
+    }
+
+    .badge2.pc {
+      background: var(--amb-d);
+      color: var(--amb);
+      border: 1px solid var(--amb-b);
+    }
+
+    .badge3.pc {
+      background: var(--bio-d);
+      color: var(--bio);
+      border: 1px solid var(--bio-b);
+    }
+
+    .badge1.bc {
+      background: var(--bio-d);
+      color: var(--bio);
+      border: 1px solid var(--bio-b);
+    }
+
+    .badge2.bc {
+      background: var(--amb-d);
+      color: var(--amb);
+      border: 1px solid var(--amb-b);
+    }
+
+    .badge3.bc {
+      background: var(--phy-d);
+      color: var(--phy);
+      border: 1px solid var(--phy-b);
+    }
+
+    .done-btn {
+      width: 100%;
+      margin-top: 10px;
+      padding: 12px;
+      background: var(--s3);
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      color: var(--muted);
+      font-family: 'Outfit', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .2s;
+    }
+
+    .done-btn:hover,
+    .done-btn.on {
+      background: var(--bio-d);
+      border-color: var(--bio-b);
+      color: var(--bio);
+    }
+
+    /* ── EMPTY ── */
+    .empty {
+      text-align: center;
+      padding: 50px 20px;
+      color: var(--muted);
+    }
+
+    .empty div:first-child {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    /* ── SCHEDULE ── */
+    .sch-hero {
+      margin-bottom: 16px;
+    }
+
+    .sch-hero h1 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -.5px;
+    }
+
+    .sch-hero p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .sch-card {
+      background: var(--s1);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .sch-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      transition: background .2s;
+    }
+
+    .sch-item:last-child {
+      border-bottom: none;
+    }
+
+    .sch-item:hover {
+      background: var(--card-hover);
+    }
+
+    .sch-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      width: 20px;
+      flex-shrink: 0;
+    }
+
+    .sch-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      letter-spacing: .5px;
+      flex-shrink: 0;
+    }
+
+    .sch-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .sch-subj {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    .sch-type {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .sch-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .sch-time {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--amb);
+    }
+
+    .sch-date {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .tip-box {
+      background: var(--s1);
+      border: 1px solid var(--amb-b);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .tip-icon {
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .tip-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--amb);
+      margin-bottom: 4px;
+    }
+
+    .tip-text {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    @media(max-width:360px) {
+      .t-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 11px;
+      }
+
+      .cd-val {
+        font-size: 1rem;
+      }
+    }
+
+    /* ── SCHEDULE COUNTDOWN BIG ── */
+    .sch-countdown-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .sch-cd-card {
+      background: var(--s1);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sch-cd-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+    }
+
+    .sch-cd-card.bio::before {
+      background: linear-gradient(90deg, var(--bio), transparent);
+    }
+
+    .sch-cd-card.phy::before {
+      background: linear-gradient(90deg, var(--phy), transparent);
+    }
+
+    .sch-cd-card.alg::before {
+      background: linear-gradient(90deg, var(--amb), transparent);
+    }
+
+    .sch-cd-card.ada::before {
+      background: linear-gradient(90deg, #fb7185, transparent);
+    }
+
+    .sch-cd-card.taj::before {
+      background: linear-gradient(90deg, #a78bfa, transparent);
+    }
+
+    .sch-cd-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .sch-cd-icon {
+      font-size: 1.4rem;
+    }
+
+    .sch-cd-info {
+      flex: 1;
+    }
+
+    .sch-cd-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .sch-cd-meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .sch-cd-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 7px;
+      flex-shrink: 0;
+    }
+
+    .sch-cd-timer-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .sch-cd-unit {
+      flex: 1;
+      text-align: center;
+      background: var(--s2);
+      border-radius: 10px;
+      padding: 8px 4px;
+    }
+
+    .sch-cd-val {
+      font-size: clamp(1.3rem, 5vw, 1.8rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .sch-cd-lbl {
+      font-size: 9px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .6px;
+      margin-top: 3px;
+    }
+
+    .sch-cd-started {
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 10px;
+      text-align: center;
+      border-radius: 10px;
+    }
+
+    .sch-cd-status {
+      font-size: 11px;
+      font-weight: 600;
+      margin-top: 8px;
+      text-align: center;
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+
+    .status-upcoming {
+      background: var(--s2);
+      color: var(--muted);
+    }
+
+    .status-soon {
+      background: rgba(251, 191, 36, .15);
+      color: var(--amb);
+    }
+
+    .status-today {
+      background: rgba(74, 222, 128, .15);
+      color: var(--bio);
+    }
+
+    .status-past {
+      background: var(--s2);
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    /* ── PRINT SECTION WIDGET ── */
+    .print-section-wrap {
+      margin-top: 24px;
+      background: var(--s1);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+    }
+
+    .print-section-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--white);
+    }
+
+    .print-section-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .print-section-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: all .2s;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .print-section-btn.pc {
+      background: var(--phy);
+      color: #000;
+    }
+
+    .print-section-btn.bc {
+      background: var(--bio);
+      color: #000;
+    }
+
+    .print-section-btn:hover {
+      opacity: .88;
+      transform: translateY(-1px);
+    }
+
+    /* ── PRINT BUTTON ── */
+    .print-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 16px;
+      background: var(--s2);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      font-family: 'Outfit', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .2s;
+      margin-top: 10px;
+    }
+
+    .print-btn:hover {
+      background: var(--phy-d);
+      border-color: var(--phy-b);
+      color: var(--phy);
+    }
+
+    .print-btn svg {
+      flex-shrink: 0;
+    }
+
+    .print-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .75);
+      z-index: 200;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .print-modal.open {
+      display: flex;
+    }
+
+    .print-box {
+      background: var(--s1);
+      border-radius: 24px 24px 0 0;
+      padding: 24px 20px 32px;
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      animation: slideUp .25s ease;
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(60px);
+        opacity: 0
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1
+      }
+    }
+
+    .print-box-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .print-box h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--white);
+    }
+
+    .print-box-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--s2);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .print-box p {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .print-subj-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .print-subj-btn {
+      flex: 1;
+      padding: 11px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--s2);
+      color: var(--muted);
+      font-family: 'Outfit', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .2s;
+    }
+
+    .print-subj-btn.active.pc {
+      background: var(--phy-d);
+      border-color: var(--phy);
+      color: var(--phy);
+    }
+
+    .print-subj-btn.active.bc {
+      background: var(--bio-d);
+      border-color: var(--bio);
+      color: var(--bio);
+    }
+
+    .print-tickets-label {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .print-tickets-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-bottom: 16px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .pt-btn {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--s2);
+      color: var(--muted);
+      font-family: 'Outfit', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .15s;
+    }
+
+    .pt-btn:hover {
+      border-color: rgba(255, 255, 255, .2);
+      color: var(--text);
+    }
+
+    .pt-btn.sel.pc {
+      background: var(--phy-d);
+      border-color: var(--phy);
+      color: var(--phy);
+    }
+
+    .pt-btn.sel.bc {
+      background: var(--bio-d);
+      border-color: var(--bio);
+      color: var(--bio);
+    }
+
+    .print-selected-count {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .print-selected-count b {
+      color: var(--white);
+    }
+
+    .print-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .print-do-btn {
+      flex: 1;
+      padding: 14px;
+      border-radius: 13px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: all .2s;
+    }
+
+    .print-go {
+      background: var(--phy);
+      color: #000;
+    }
+
+    .print-go.bc {
+      background: var(--bio);
+    }
+
+    .print-go:hover {
+      opacity: .9;
+    }
+
+    .print-cancel {
+      background: var(--s2);
+      color: var(--muted);
+      border: 1.5px solid var(--border) !important;
+    }
+
+    .print-select-all {
+      font-size: 11px;
+      color: var(--phy);
+      background: none;
+      border: none;
+      font-family: 'Outfit', sans-serif;
+      cursor: pointer;
+      padding: 0;
+      margin-bottom: 8px;
+      display: block;
+      font-weight: 600;
+    }
+
+    .print-do-btn {
+      flex: 1;
+      padding: 12px;
+      border-radius: 11px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: all .2s;
+    }
+
+    .print-go {
+      background: var(--phy);
+      color: #000;
+    }
+
+    .print-go.bc {
+      background: var(--bio);
+    }
+
+    .print-cancel {
+      background: var(--s2);
+      color: var(--muted);
+    }
+
+    .print-select-all {
+      font-size: 11px;
+      color: var(--phy);
+      background: none;
+      border: none;
+      font-family: 'Outfit', sans-serif;
+      cursor: pointer;
+      padding: 0;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    /* ── LITERATURE SECTION ── */
+    .lit-essay-card {
+      background: var(--s1);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .lit-essay-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: background .2s;
+    }
+
+    .lit-essay-head:hover {
+      background: var(--card-hover);
+    }
+
+    .lit-essay-num {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--lit);
+      background: var(--lit-d);
+      border: 1px solid var(--lit-b);
+      padding: 3px 8px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      text-transform: uppercase;
+    }
+
+    .lit-essay-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      flex: 1;
+      line-height: 1.4;
+    }
+
+    .lit-essay-body {
+      display: none;
+      padding: 0 16px 16px;
+    }
+
+    .lit-essay-card.expanded .lit-essay-body {
+      display: block;
+    }
+
+    .lit-essay-card.expanded .card-chevron {
+      transform: rotate(180deg);
+    }
+
+    .lit-plan {
+      background: var(--s2);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    .lit-plan-title {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--lit);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .lit-plan-item {
+      font-size: 12px;
+      color: var(--muted);
+      padding: 5px 0;
+      border-bottom: 1px solid var(--border);
+      line-height: 1.5;
+    }
+
+    .lit-plan-item:last-child {
+      border-bottom: none;
+    }
+
+    .lit-plan-item b {
+      color: var(--text);
+    }
+
+    .lit-body-block {
+      font-size: 13px;
+      line-height: 1.8;
+      color: var(--text);
+    }
+
+    .lit-body-block p {
+      margin-bottom: 10px;
+    }
+
+    .lit-para-head {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--lit);
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      margin: 14px 0 6px;
+      background: var(--lit-d);
+      border-left: 3px solid var(--lit);
+      padding: 5px 10px;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .lit-print-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 10px 14px;
+      background: var(--s2);
+      border: 1.5px solid var(--lit-b);
+      border-radius: 10px;
+      color: var(--lit);
+      font-family: 'Outfit', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .2s;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .lit-print-btn:hover {
+      background: var(--lit-d);
+    }
+
+    .lit-word-count {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 6px;
+      text-align: right;
+    }
+
+    .lit-source {
+      font-size: 11px;
+      color: var(--muted);
+      font-style: italic;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="logo">Exam<span>·</span>9В</div>
+    <button class="subj-btn" data-s="literature" onclick="switchTab('literature',this)">
+      <div class="subj-dot" style="background:var(--lit)"></div>
+      <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      Литература
+    </button>
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">
+      <svg id="themeIcon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+
+  <!-- SUBJECT NAV -->
+  <div class="subj-nav" id="subjNav">
+    <button class="subj-btn active" data-s="schedule" onclick="switchTab('schedule',this)">
+      <div class="subj-dot" style="background:var(--amb)"></div>
+      <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Расписание
+    </button>
+    <button class="subj-btn" data-s="physics" onclick="switchTab('physics',this)">
+      <div class="subj-dot" style="background:var(--phy)"></div>
+      <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+      Физика
+    </button>
+    <button class="subj-btn" data-s="biology" onclick="switchTab('biology',this)">
+      <div class="subj-dot" style="background:var(--bio)"></div>
+      <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Биология
+    </button>
+  </div>
+
+  <!-- ═══ PHYSICS ═══ -->
+  <div class="section" id="sec-physics">
+    <div class="hero-small">
+      <h1>Физика</h1>
+      <p>34 билета · Темы и подробные ответы</p>
+    </div>
+    <div class="prog-wrap">
+      <div class="prog-row"><span class="prog-label">Прогресс</span><span class="prog-pct" style="color:var(--phy)"
+          id="p-pct">0%</span></div>
+      <div class="prog-track">
+        <div class="prog-fill" id="p-bar" style="width:0%;background:linear-gradient(90deg,var(--phy),#0ea5e9)"></div>
+      </div>
+      <div class="stats-row">
+        <div class="stat-mini">
+          <div class="stat-val" style="color:var(--phy)" id="p-total">34</div>
+          <div class="stat-lbl">Всего</div>
+        </div>
+        <div class="stat-mini">
+          <div class="stat-val" style="color:var(--bio)" id="p-done">0</div>
+          <div class="stat-lbl">Изучено</div>
+        </div>
+        <div class="stat-mini">
+          <div class="stat-val" style="color:var(--amb)" id="p-left">34</div>
+          <div class="stat-lbl">Осталось</div>
+        </div>
+      </div>
+    </div>
+    <div class="search-wrap">
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8" />
+        <path d="m21 21-4.35-4.35" />
+      </svg>
+      <input type="text" id="p-search" placeholder="Поиск по теме или ответу...">
+    </div>
+    <div class="filter-row" id="p-filters">
+      <div class="chip pc active" data-f="all" onclick="setFilter('p',this,'all')">Все</div>
+      <div class="chip pc" data-f="todo" onclick="setFilter('p',this,'todo')">Не изучены</div>
+      <div class="chip pc" data-f="done" onclick="setFilter('p',this,'done')">✓ Изучены</div>
+    </div>
+    <div class="sel-label">Выбрать билет:</div>
+    <div class="ticket-sel" id="p-tsel"></div>
+    <div class="cards-list" id="p-list">
+      <div class="empty" id="p-empty" style="display:none">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="margin-bottom:4px"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>Ничего не найдено
+      </div>
+    </div>
+    <div class="print-section-wrap">
+      <div class="print-section-title">Распечатать билеты по физике</div>
+      <div class="print-section-sub">Выбери нужные билеты и распечатай шпаргалку</div>
+      <button class="print-section-btn pc" onclick="openPrintModalFor('p')">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <polyline points="6 9 6 2 18 2 18 9" />
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+          <rect x="6" y="14" width="12" height="8" />
+        </svg>
+        Выбрать билеты для печати
+      </button>
+    </div>
+  </div>
+
+  <!-- ═══ BIOLOGY ═══ -->
+  <div class="section" id="sec-biology">
+    <div class="hero-small">
+      <h1>Биология</h1>
+      <p>34 билета · Темы и подробные ответы</p>
+    </div>
+    <div class="prog-wrap">
+      <div class="prog-row"><span class="prog-label">Прогресс</span><span class="prog-pct" style="color:var(--bio)"
+          id="b-pct">0%</span></div>
+      <div class="prog-track">
+        <div class="prog-fill" id="b-bar" style="width:0%;background:linear-gradient(90deg,var(--bio),#22c55e)"></div>
+      </div>
+      <div class="stats-row">
+        <div class="stat-mini">
+          <div class="stat-val" style="color:var(--bio)" id="b-total">34</div>
+          <div class="stat-lbl">Всего</div>
+        </div>
+        <div class="stat-mini">
+          <div class="stat-val" style="color:var(--bio)" id="b-done">0</div>
+          <div class="stat-lbl">Изучено</div>
+        </div>
+        <div class="stat-mini">
+          <div class="stat-val" style="color:var(--amb)" id="b-left">34</div>
+          <div class="stat-lbl">Осталось</div>
+        </div>
+      </div>
+    </div>
+    <div class="search-wrap">
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8" />
+        <path d="m21 21-4.35-4.35" />
+      </svg>
+      <input type="text" id="b-search" placeholder="Поиск по теме или ответу...">
+    </div>
+    <div class="filter-row" id="b-filters">
+      <div class="chip bc active" data-f="all" onclick="setFilter('b',this,'all')">Все</div>
+      <div class="chip bc" data-f="todo" onclick="setFilter('b',this,'todo')">Не изучены</div>
+      <div class="chip bc" data-f="done" onclick="setFilter('b',this,'done')">✓ Изучены</div>
+    </div>
+    <div class="sel-label">Выбрать билет:</div>
+    <div class="ticket-sel" id="b-tsel"></div>
+    <div class="cards-list" id="b-list">
+      <div class="empty" id="b-empty" style="display:none">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="margin-bottom:4px"><path d="M12 22V12M7 7s0 5 5 5 5-5 5-5"/><path d="M5 3s2 7 7 9M19 3s-2 7-7 9"/></svg>Ничего не найдено
+      </div>
+    </div>
+    <div class="print-section-wrap">
+      <div class="print-section-title">Распечатать билеты по биологии</div>
+      <div class="print-section-sub">Выбери нужные билеты и распечатай шпаргалку</div>
+      <button class="print-section-btn bc" onclick="openPrintModalFor('b')">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <polyline points="6 9 6 2 18 2 18 9" />
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+          <rect x="6" y="14" width="12" height="8" />
+        </svg>
+        Выбрать билеты для печати
+      </button>
+    </div>
+  </div>
+
+  <!-- ═══ SCHEDULE ═══ -->
+  <div class="section active" id="sec-schedule">
+    <div class="sch-hero">
+      <h1><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="vertical-align:middle;margin-right:6px"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Расписание</h1>
+      <p>Экзамены 9 «В» · 2025–2026</p>
+    </div>
+    <!-- BIG COUNTDOWN CARDS PER EXAM -->
+    <div class="sch-countdown-wrap" id="sch-cd-wrap"></div>
+    <!-- FULL SCHEDULE LIST -->
+    <div class="sch-card" id="sch-list-card"></div>
+    <div class="tip-box">
+      <div class="tip-icon"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+      <div>
+        <div class="tip-title">Совет</div>
+        <div class="tip-text">Биология (11 июня) и Физика (13 июня) идут подряд — готовься к обоим параллельно!
+          Используй вкладки выше для изучения билетов.</div>
+      </div>
+    </div>
+  </div>
+  <!-- PRINT MODAL -->
+  <div class="print-modal" id="printModal">
+    <div class="print-box">
+      <div class="print-box-header">
+        <h2>Печать билетов</h2>
+        <button class="print-box-close" onclick="closePrintModal()">✕</button>
+      </div>
+      <p>Выбери предмет и номера билетов для печати</p>
+      <div class="print-subj-row">
+        <button class="print-subj-btn active pc" id="pr-phy" onclick="setPrintSubj('p',this)">Физика</button>
+        <button class="print-subj-btn bc" id="pr-bio" onclick="setPrintSubj('b',this)">Биология</button>
+      </div>
+      <div class="print-tickets-label">Номера билетов</div>
+      <button class="print-select-all" id="pr-sel-all" onclick="printSelectAll()">Выбрать все</button>
+      <div class="print-tickets-grid" id="pr-tickets"></div>
+      <div class="print-selected-count" id="pr-count">Выбрано: <b>0</b> билетов</div>
+      <div class="print-actions">
+        <button class="print-do-btn print-cancel" onclick="closePrintModal()">Отмена</button>
+        <button class="print-do-btn print-go" id="pr-go-btn" onclick="doPrint()">Печатать</button>
+      </div>
+    </div>
+  </div>
+  <!-- HIDDEN PRINT AREA -->
+  <div id="print-area" style="display:none"></div>
+
+  <!-- ═══ LITERATURE ═══ -->
+  <div class="section" id="sec-literature">
+    <div class="hero-small">
+      <h1>📚 Литература</h1>
+      <p>12 тем · Эссе и сочинения с планами</p>
+    </div>
+    <div class="search-wrap">
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8" />
+        <path d="m21 21-4.35-4.35" />
+      </svg>
+      <input type="text" id="lit-search" placeholder="Поиск по теме сочинения...">
+    </div>
+    <div class="cards-list" id="lit-list"></div>
+  </div>
+
+  <!-- OLD countdown grid kept hidden -->
+  <div style="display:none">
+    <div class="countdown-grid">
+      <div class="cd-card cd-bio">
+        <div class="cd-subject">Биология</div>
+        <div class="cd-date">11 июня · 12:00</div>
+        <div class="cd-timer" id="cd-bio"></div>
+      </div>
+      <div class="cd-card cd-phy">
+        <div class="cd-subject">Физика</div>
+        <div class="cd-date">13 июня · 12:00</div>
+        <div class="cd-timer" id="cd-phy"></div>
+      </div>
+    </div>
+    <div class="sch-card">
+      <div class="sch-item">
+        <div class="sch-num">1</div>
+        <div class="sch-badge"
+          style="background:rgba(251,113,133,.12);color:#fb7185;border:1px solid rgba(251,113,133,.25)">АДБ</div>
+        <div class="sch-info">
+          <div class="sch-subj">Адабиёт</div>
+          <div class="sch-type">Эссе · Локтионова Нина</div>
+        </div>
+        <div class="sch-right">
+          <div class="sch-time">08:00</div>
+          <div class="sch-date">03.06.2026</div>
+        </div>
+      </div>
+      <div class="sch-item">
+        <div class="sch-num">2</div>
+        <div class="sch-badge"
+          style="background:rgba(167,139,250,.12);color:#a78bfa;border:1px solid rgba(167,139,250,.25)">З.ДАВ</div>
+        <div class="sch-info">
+          <div class="sch-subj">Забони давлатӣ</div>
+          <div class="sch-type">Диктант · Бобоева Умеда</div>
+        </div>
+        <div class="sch-right">
+          <div class="sch-time">09:30</div>
+          <div class="sch-date">05.06.2026</div>
+        </div>
+      </div>
+      <div class="sch-item">
+        <div class="sch-num">3</div>
+        <div class="sch-badge" style="background:var(--amb-d);color:var(--amb);border:1px solid var(--amb-b)">АЛГ</div>
+        <div class="sch-info">
+          <div class="sch-subj">Алгебра</div>
+          <div class="sch-type">Хаттӣ · Мадатзода М.</div>
+        </div>
+        <div class="sch-right">
+          <div class="sch-time">12:00</div>
+          <div class="sch-date">09.06.2026</div>
+        </div>
+      </div>
+      <div class="sch-item">
+        <div class="sch-num">4</div>
+        <div class="sch-badge" style="background:var(--bio-d);color:var(--bio);border:1px solid var(--bio-b)">БИО</div>
+        <div class="sch-info">
+          <div class="sch-subj">Биология</div>
+          <div class="sch-type">Шифохӣ · Бурхонова Б.</div>
+        </div>
+        <div class="sch-right">
+          <div class="sch-time">12:00</div>
+          <div class="sch-date">11.06.2026</div>
+        </div>
+      </div>
+      <div class="sch-item">
+        <div class="sch-num">5</div>
+        <div class="sch-badge" style="background:var(--phy-d);color:var(--phy);border:1px solid var(--phy-b)">ФИЗ</div>
+        <div class="sch-info">
+          <div class="sch-subj">Физика</div>
+          <div class="sch-type">Шифохӣ · Амиралиев С.</div>
+        </div>
+        <div class="sch-right">
+          <div class="sch-time">12:00</div>
+          <div class="sch-date">13.06.2026</div>
+        </div>
+      </div>
+    </div>
+  </div><!-- end hidden -->
+
+  <script>
+    // ═══ DATA ═══
+    const PHY = [
+      { id: 1, t: ["Импульс тела. Закон сохранения импульса.", "Световой поток. Сила света. Освещённость. Законы освещённости.", "Лаб. работа «Измерение силы трения скольжения и сравнение её с весом тела»."], a: ["Импульс тела — это произведение массы тела на его скорость: p = mv (кг·м/с). Закон сохранения импульса: в замкнутой системе (без внешних сил) суммарный импульс всех тел не изменяется. Пример: при взрыве, выстреле или ударе сумма p₁+p₂ = const. Используется для объяснения реактивного движения.", "Световой поток Ф — мощность световой энергии (Лм, люмен). Сила света I = Ф/Ω (кд, кандела). Освещённость E = Ф/S (лк, люкс) — световой поток на единицу площади. 1-й закон освещённости: E уменьшается с квадратом расстояния. 2-й закон: E зависит от угла падения. Применение: расчёт освещения помещений.", "Сила трения скольжения: Fтр = μ·N, где μ — коэффициент трения скольжения, N — сила нормального давления (реакция опоры). В лабораторной работе тело равномерно тянут по горизонтали, измеряя Fтр динамометром. Сравнивают с весом P = mg. Выводят μ = Fтр/N."] },
+      { id: 2, t: ["Гидравлический парадокс. Гидравлические машины. Гидравлический пресс.", "Отражение света. Закон отражения света.", "Задача на тему «Определение ускорения тела»."], a: ["Гидравлический парадокс: давление на дно сосуда зависит только от высоты столба жидкости h и её плотности ρ, а не от формы или объёма: P = ρgh. Гидравлический пресс работает по принципу Паскаля: давление передаётся одинаково во все стороны. F₁/S₁ = F₂/S₂. Выигрыш в силе: F₂ = F₁·(S₂/S₁). Применение: домкраты, прессы, тормоза.", "Закон отражения: угол падения = углу отражения (α = β). Падающий луч, отражённый луч и нормаль к поверхности в точке падения лежат в одной плоскости. Применяется в зеркалах, перископах, оптических приборах. Диффузное отражение — от шероховатых поверхностей (лист бумаги). Зеркальное — от полированных поверхностей.", "Ускорение — изменение скорости за единицу времени: a = Δv/t = (v−v₀)/t, м/с². Из 2-го закона Ньютона: a = F/m. При равноускоренном движении: s = v₀t + at²/2, v² = v₀² + 2as. Для нахождения a нужно знать хотя бы два параметра из {s, t, v₀, v}."] },
+      { id: 3, t: ["Деформация. Сила упругости. Закон Гука.", "Радиоприёмник. Изобретение радио.", "Задача на тему «Определение количество электронов на электронном оболочке»."], a: ["Деформация — изменение формы или размеров тела под действием сил. Виды: растяжение, сжатие, изгиб, кручение. Упругая деформация — тело восстанавливает форму. Пластическая — не восстанавливает. Закон Гука: F = k·x, где k — жёсткость пружины (Н/м), x — удлинение (м). Действует только в пределах упругости. Применение: динамометр, рессоры.", "Радио изобретено Александром Поповым в 1895 г. Принцип: электромагнитные колебания излучаются антенной передатчика и принимаются антенной приёмника. Состав радиоприёмника: антенна → колебательный контур (настройка на частоту) → детектор (выпрямление сигнала) → усилитель → громкоговоритель. Попов первым показал беспроводную передачу сигнала на расстояние.", "Электроны расположены на оболочках (орбиталях) вокруг ядра. Максимальное число электронов на n-й оболочке: 2n². 1-я оболочка: 2·1²=2 е⁻. 2-я оболочка: 2·2²=8 е⁻. 3-я оболочка: 2·3²=18 е⁻. Число электронов на внешней оболочке определяет химические свойства атома. Натрий Na: 2,8,1."] },
+      { id: 4, t: ["Атмосфера Земли. Атмосферное давление. Опыт Торричелли.", "Плоское зеркало. Изображения на плоское зеркало.", "Лаб. работа «Изучение колебания математического маятника»."], a: ["Атмосфера — воздушная оболочка Земли. Атмосферное давление = давление столба воздуха = 101 325 Па ≈ 760 мм рт. ст. = 1 атм. Опыт Торричелли (1643): стеклянная трубка длиной >76 см заполняется ртутью, переворачивается в чашу — ртутный столб 760 мм уравновешивает давление атмосферы. Атмосферное давление меняется с высотой (↑высота → ↓давление). Измеряется барометром.", "Изображение в плоском зеркале: мнимое (кажущееся), прямое, одинакового размера с предметом, симметричное относительно плоскости зеркала. Расстояние от предмета до зеркала = расстоянию от зеркала до изображения. Применение: зеркала в быту, перископы. Особенность: изображение зеркально перевёрнуто по горизонтали.", "Математический маятник — груз на нити, совершающий колебания. Период: T = 2π√(l/g), где l — длина нити, g ≈ 9,8 м/с². Чем длиннее нить — больше период. Частота f = 1/T. В работе меняем длину нити, измеряем время 20–30 колебаний, вычисляем T. Строим график T²(l). По наклону находим g."] },
+      { id: 5, t: ["Силы в механике. Сила упругости. Сила тяжести. Сила трения.", "Производство, передача и использование электрической энергии. Развитие в Таджикистане.", "Лаб. работа «Наблюдение интерференции и дифракции света»."], a: ["Сила тяжести: F = mg, направлена к центру Земли. Сила упругости (закон Гука): F = kx, противодействует деформации. Сила трения: Fтр = μN, направлена против движения. Виды трения: покоя (max = μN), скольжения (μN), качения (<<скольжения). Равнодействующая сил: геометрическая сумма всех сил, действующих на тело.", "Электроэнергия производится на электростанциях (ГЭС, ТЭС, АЭС). Передаётся на высоком напряжении через трансформаторы и ЛЭП (потери ≈ I²R — уменьшаются при высоком U и малом I). Таджикистан: главная ГЭС — Нурекская (3000 МВт), строится Рогунская (3600 МВт). Доля ГЭС >95%. Дефицит зимой из-за низкого уровня воды.", "Интерференция — сложение двух когерентных волн: в одних местах усиление (чётные полосы), в других — ослабление (тёмные полосы). Наблюдается на мыльных плёнках, в тонких слоях масла на воде. Дифракция — огибание волнами краёв препятствий. Наблюдается через узкую щель или при прохождении через решётку. Подтверждает волновую природу света."] },
+      { id: 6, t: ["Давление. Единицы давления.", "Сферическое зеркало и изображения в нём.", "Задача на тему «Определение периода математического маятника»."], a: ["Давление — сила, действующая перпендикулярно на единицу площади: P = F/S. Единица — Паскаль (Па = Н/м²). Также используют: атм (101325 Па), мм рт. ст. (133,3 Па), бар (100000 Па). Давление жидкости: P = ρgh. Чем глубже — тем больше давление. Твёрдое тело: давление зависит от площади опоры (иголка vs. тупой предмет).", "Сферическое зеркало: вогнутое (собирающее) и выпуклое (рассеивающее). Фокусное расстояние f = R/2. Формула зеркала: 1/f = 1/do + 1/di. Вогнутое: действительное изображение (перед зеркалом) при do>f; мнимое при do<f. Выпуклое: всегда мнимое, уменьшенное, прямое. Применение: автомобильные зеркала, телескопы-рефлекторы.", "Период маятника: T = 2π√(l/g). Если l = 1 м: T = 2π√(1/9,8) ≈ 2,0 с. Если нужно найти g: g = 4π²l/T². Измеряем время N колебаний секундомером: T = tN/N. Погрешность уменьшается при большем числе колебаний."] },
+      { id: 7, t: ["Масса и единицы массы. Плотность вещества.", "Трансформатор.", "Лаб. работа «Измерение фокусного расстояния собирающей линзы»."], a: ["Масса — мера инертности тела (кг). Масса не зависит от положения в пространстве. Плотность: ρ = m/V (кг/м³). Для воды: 1000 кг/м³. Для железа: 7800 кг/м³. Для воздуха: 1,29 кг/м³. Применение: m = ρV (найти массу) или V = m/ρ (найти объём). Определяется по таблицам или экспериментально.", "Трансформатор — устройство для изменения напряжения переменного тока. Работает на принципе электромагнитной индукции. Состоит из сердечника и двух обмоток. Формула: U₁/U₂ = n₁/n₂. Повышающий трансформатор: n₂>n₁, U₂>U₁. Понижающий: n₂<n₁. КПД хороших трансформаторов ≈98–99%. Применение: электросети, зарядники, сварочные аппараты.", "Собирающая линза даёт действительное изображение при do>f. Метод: ставим свечу на расстоянии do, двигаем экран до получения чёткого изображения на расстоянии di. Формула: 1/f = 1/do + 1/di → f = do·di/(do+di). Повторяем 3–5 раз, берём среднее f. Проверка: при do=2f изображение равно предмету."] },
+      { id: 8, t: ["Давление в жидкости и в газах. Закон Паскаля. Сообщающиеся сосуды.", "Преломление света. Закон преломления света.", "Задача на тему «Вычисления ускорения тел»."], a: ["Давление в жидкости передаётся во все стороны одинаково (закон Паскаля). P = ρgh — зависит только от глубины и плотности. Закон Паскаля: давление, произведённое на жидкость или газ, передаётся без изменений во все точки жидкости/газа. Сообщающиеся сосуды: уровень однородной жидкости в них одинаков. Применение: гидравлический пресс, домкрат.", "Преломление — изменение направления луча при переходе из одной среды в другую. Закон преломления (Снеллиуса): n₁·sinα = n₂·sinβ, или sinα/sinβ = n₂₁ (относительный показатель преломления). При переходе в более плотную среду луч приближается к нормали (β<α). Показатель преломления n = c/v, где c — скорость света в вакууме, v — в среде. Для воды n≈1,33; стекла n≈1,5.", "a = (v−v₀)/t. При равноускоренном: a = 2s/t² (если v₀=0). Из Ньютона: a = ΣF/m. Пример: тело массой 2 кг, сила 10 Н, a = 10/2 = 5 м/с². За 3 с: v = 0 + 5·3 = 15 м/с, s = 5·9/2 = 22,5 м."] },
+      { id: 9, t: ["Сила. Единицы силы. Сила тяжести. Вес тела.", "Переменный электрический ток. Генератор переменного тока.", "Задача на тему «Давление»."], a: ["Сила — векторная величина, мера взаимодействия тел (Ньютон, Н). Сила тяжести F = mg (g ≈ 9,8 м/с²) — притяжение к Земле, приложена к центру тяжести. Вес тела P — сила, с которой тело давит на опору (= mg при покое; при ускорении: P = m(g±a)). В невесомости P = 0. Единица: 1 Н = 1 кг·м/с². Измеряется динамометром.", "Переменный ток (AC) — ток, периодически меняющий направление. Создаётся генератором: при вращении рамки в магнитном поле возникает ЭДС (E = Em·sin(ωt)). Период T = 1/f. В России/Таджикистане: f = 50 Гц, T = 0,02 с, U = 220 В. Действующее значение U = Um/√2. Применение: все бытовые приборы, промышленность.", "Давление P = F/S. Пример: брусок массой 4 кг, площадь опоры 0,02 м². P = mg/S = 4·9,8/0,02 = 1960 Па. В жидкости: P = ρgh. Вода ρ=1000 кг/м³, h=5 м: P = 1000·9,8·5 = 49000 Па."] },
+      { id: 10, t: ["Выталкивающая сила жидкости и газа. Архимедова сила.", "Преломления света. Закон преломления света.", "Задача на тему «Вычисления силы упругости»."], a: ["Сила Архимеда (выталкивающая) — сила, действующая на погружённое тело снизу вверх: FA = ρж·g·Vп, где ρж — плотность жидкости, Vп — объём погружённой части тела. Закон Архимеда: тело, погружённое в жидкость, теряет в весе столько, сколько весит вытесненная жидкость. Условие плавания: FA ≥ Fтяжести, т.е. ρтела ≤ ρжидкости.", "Закон преломления: n₁sinα = n₂sinβ. Полное внутреннее отражение: при переходе из оптически плотной в менее плотную среду, при угле больше критического луч не выходит наружу. sinαкр = n₂/n₁. Применение: оптоволокно, бриллианты.", "Закон Гука: F = kx. Пример: пружина жёсткостью k = 200 Н/м растянута на x = 0,05 м. F = 200·0,05 = 10 Н. Если подвешен груз m = 1 кг: F = mg = 9,8 Н, x = F/k = 9,8/200 = 0,049 м ≈ 4,9 см."] },
+      { id: 11, t: ["Второй закон Ньютона. Действие сил на тело.", "Свободные и вынужденные электромагнитные колебания.", "Лаб. работа «Определение Архимедовой силы, действующей на тело, погружённое в жидкость»."], a: ["2-й закон Ньютона: F = ma (сила равна произведению массы на ускорение). Если несколько сил: a = ΣF/m (результирующая). Направление a совпадает с ΣF. Единица: 1 Н = 1 кг·м/с². Следствия: чем больше масса — меньше ускорение при той же силе; чем больше сила — больше ускорение при той же массе.", "Свободные колебания в LC-контуре: конденсатор заряжается → разряжается через катушку → магнитное поле катушки → снова заряжает конденсатор. Период T = 2π√(LC). Затухают из-за сопротивления. Вынужденные: поддерживаются внешним источником (генератором). При совпадении частот → резонанс (амплитуда максимальна). Применение: радиопередатчики.", "FA = ρж·g·Vтела. В работе: взвешиваем тело в воздухе (P₁), затем в воде (P₂). FA = P₁−P₂. Также: FA = mж·g = ρж·Vт·g. Сравниваем оба метода. Если тело плавает: FA = Pтела = mg."] },
+      { id: 12, t: ["Барометр-анероид. Манометры. Насосы.", "Спектр. Инфракрасный и ультрафиолетовый лучи. Цвет тела.", "Задача на тему «Работа электрического тока»."], a: ["Барометр-анероид измеряет атмосферное давление без жидкости: металлическая коробочка сжимается/расширяется при изменении давления. Манометр — давление газов/жидкостей в закрытых сосудах (открытый и пружинный). Поршневой насос: поршень создаёт разрежение → жидкость поднимается. Применение: водопровод, велонасос.", "Видимый спектр: красный (700 нм), оранжевый, жёлтый, зелёный, голубой, синий, фиолетовый (400 нм). За красным — инфракрасное (ИК) излучение: тепловое, невидимое. За фиолетовым — ультрафиолетовое (УФ): вызывает загар, убивает микробы. Цвет тела = цвет отражаемого (не поглощаемого) света. Белое тело отражает всё, чёрное поглощает всё.", "Работа тока: A = U·I·t = I²·R·t = U²·t/R (Дж). Пример: U=220В, I=2А, t=3600с (1ч). A = 220·2·3600 = 1 584 000 Дж = 1,584 МДж. В кВт·ч: A = P·t = (UI)·t/1000 = 0,44·1 = 0,44 кВт·ч."] },
+      { id: 13, t: ["Ускорение. Единицы ускорения.", "Колебательный контур. Электромагнитные колебания в контуре.", "Лаб. работа «Расчёт работы и мощности электрического тока»."], a: ["Ускорение a = Δv/Δt = (v−v₀)/t, единица — м/с². Равноускоренное: a = const > 0 (разгон), a = const < 0 (торможение). Свободное падение: a = g ≈ 9,8 м/с² (без учёта сопротивления воздуха). Центростремительное ускорение: a = v²/R. Ускорение характеризует быстроту изменения скорости — и по модулю, и по направлению.", "Колебательный контур = конденсатор C + катушка L. Процесс: C заряжен → разряжается через L → возникает ток и магнитное поле L → ЭДС самоиндукции → C заряжается снова. Период T = 2π√(LC). Частота f = 1/(2π√(LC)). Реальный контур затухает из-за омического сопротивления. Для незатухающих колебаний нужен генератор.", "P = UI = I²R = U²/R (Вт). Работа A = P·t (Дж). Пример: R=100 Ом, U=220В. P = 220²/100 = 484 Вт. За t=2ч: A = 484·7200 = 3 484 800 Дж ≈ 0,968 кВт·ч."] },
+      { id: 14, t: ["Плавание тел. Воздухоплавание.", "Волновая природа света. Интерференция света.", "Задача на «Мощность электрического тока»."], a: ["Тело плавает, если FA ≥ Pтела, т.е. ρтела ≤ ρжидкости. Условие утопания: ρтела > ρжидкости. На поверхности: ρтела = ρжидкости·(Vп/V). Воздухоплавание: воздушный шар поднимается, если FA(воздух) > Pшара+газа. FA = ρвоздуха·g·V. Тёплый воздух легче холодного → подъёмная сила. Стратостат: заполняется водородом или гелием.", "Свет — электромагнитная волна с длиной λ = 400–700 нм. Доказательство волновой природы: интерференция и дифракция. Интерференция: при наложении двух когерентных волн (одинаковая частота, постоянная разность фаз) — чередование тёмных и светлых полос. Светлые полосы: разность хода = nλ. Тёмные: разность хода = (2n+1)λ/2. Применение: антибликовые покрытия, голография.", "P = UI = I²R = U²/R (Вт). Пример: лампа 100 Вт, U=220В. I = P/U = 100/220 ≈ 0,45 А. R = U/I = 220/0,45 ≈ 489 Ом. За t=5ч: A = P·t = 100·5·3600 = 1800000 Дж = 0,5 кВт·ч."] },
+      { id: 15, t: ["Криволинейное движение. Скорость и ускорение криволинейного движения.", "Электромагнитная волна.", "Задача на тему «Расчёт ускорения свободного падения»."], a: ["При криволинейном движении скорость всегда направлена по касательной к траектории. Центростремительное ускорение: aц = v²/R (направлено к центру кривизны). Центростремительная сила: F = mv²/R = mω²R. Равномерное движение по окружности: скорость по модулю постоянна, но направление меняется → есть ускорение. Период: T = 2πR/v. Угловая скорость: ω = 2π/T.", "ЭМ-волна — поперечная волна (E ⊥ B ⊥ v). Создаётся колеблющимися зарядами. Скорость в вакууме c = 3·10⁸ м/с. λ = c/f. Диапазоны: радио (>1 мм), ИК, видимый свет, УФ, рентген, гамма (<0,01 нм). Свойства: отражение, преломление, интерференция, дифракция, поляризация. Перенос энергии без вещества.", "g = 9,8 м/с² — ускорение свободного падения у поверхности Земли. Формулы: h = gt²/2 (падение с высоты h без начальной скорости), v = gt, v² = 2gh. Из периода маятника: g = 4π²l/T². Пример: тело упало за t=4с. h = 9,8·16/2 = 78,4 м. v = 9,8·4 = 39,2 м/с."] },
+      { id: 16, t: ["Механическая работа. Единицы измерения. Мощность.", "Законы Ома для участка цепи.", "Лаб. работа «Измерение напряжения в разных участках цепи»."], a: ["Механическая работа: A = F·s·cosα (Дж). При α=0°: A = Fs (max). При α=90°: A = 0 (сила ⊥ перемещению). При α=180°: A<0 (тормозящая сила). Мощность: P = A/t = Fv (Вт). 1 кВт = 1000 Вт. КПД: η = Aпол/Aзатр·100%. Примеры: подъём груза 10 кг на 2 м: A = 10·9,8·2 = 196 Дж.", "Закон Ома для участка цепи: I = U/R (А). Последовательное соединение: R = R₁+R₂+..., I = const, U = U₁+U₂+... Параллельное: 1/R = 1/R₁+1/R₂+..., U = const, I = I₁+I₂+... Для 2 параллельных: R = R₁R₂/(R₁+R₂). Мощность: P = UI = I²R = U²/R.", "Напряжение измеряется вольтметром (подключается параллельно). В последовательной цепи: U = U₁+U₂+U₃. В параллельной: напряжение на всех ветвях одинаково. Закон Кирхгофа: сумма напряжений в замкнутом контуре = 0."] },
+      { id: 17, t: ["Инерция и взаимодействие тел. Первый закон Ньютона.", "Электромагнитные колебания и волны. Явление электромагнитной индукции. Опыты Фарадея.", "Задача на тему «Законы Кулона»."], a: ["1-й закон Ньютона (закон инерции): тело сохраняет состояние покоя или равномерного прямолинейного движения, пока на него не действует внешняя сила. Инерция — свойство тел сохранять скорость. Мера инерции — масса. Система отсчёта, в которой выполняется 1-й закон — инерциальная (ИСО). Примеры: пассажир при торможении, скатерть-самобранка.", "Опыты Фарадея (1831): изменение магнитного потока Ф через контур создаёт ЭДС индукции: ε = −ΔΦ/Δt. Чем быстрее меняется поле — тем больше ЭДС. Правило Ленца: индукционный ток создаёт поле, противодействующее изменению потока. Применение: генераторы, трансформаторы, электродвигатели.", "Закон Кулона: F = k·q₁q₂/r², k = 9·10⁹ Н·м²/Кл². Силы притяжения (разные знаки) или отталкивания (одинаковые знаки). Пример: q₁=q₂=1 мкКл=10⁻⁶ Кл, r=0,1 м. F = 9·10⁹·10⁻⁶·10⁻⁶/0,01 = 0,9 Н."] },
+      { id: 18, t: ["Термодинамика. Тепловые явления. Тепловые движения молекул.", "Линзы и их виды.", "Задача на тему «Определение сопротивления в участках цепи»."], a: ["Молекулы всех тел находятся в непрерывном беспорядочном тепловом движении. Температура — мера средней кинетической энергии молекул. 1-е начало термодинамики: ΔU = Q + A (изменение внутренней энергии = теплота + работа). 2-е начало: теплота самопроизвольно переходит от горячего к холодному. Броуновское движение — доказательство теплового движения молекул.", "Выпуклая (собирающая) линза: фокусирует параллельные лучи в одной точке F. Вогнутая (рассеивающая): лучи расходятся, фокус мнимый. Формула тонкой линзы: 1/f = 1/do + 1/di. Оптическая сила: D = 1/f (дптр). Увеличение: Г = di/do. При do>2f — изображение действительное уменьшенное.", "По закону Ома: R = U/I. Пример: U=12В, I=0,5А: R=24 Ом. Последовательно R₁=10 Ом, R₂=15 Ом: R=25 Ом. При U=50В: I=2А, U₁=20В, U₂=30В. Параллельно R₁=6 Ом, R₂=12 Ом: R=4 Ом."] },
+      { id: 19, t: ["Диффузия в газах, жидкостях и твёрдых телах.", "Звуковые волны. Эхо. Звуковой резонанс. Ультразвук и инфразвук.", "Задача на тему «Расчёт механической работы»."], a: ["Диффузия — самопроизвольное взаимное проникновение молекул одного вещества между молекулами другого. Скорость: газы > жидкости > твёрдые тела (в газах молекулы движутся быстро и свободно). С повышением температуры диффузия ускоряется. Примеры: запах духов, окрашивание воды, сварка металлов. Доказывает молекулярное строение вещества.", "Звук — механическая продольная волна (колебания вдоль распространения). Скорость: в воздухе ≈340 м/с, воде ≈1500 м/с, стали ≈5000 м/с. Слышимый диапазон: 20–20000 Гц. Инфразвук <20 Гц (землетрясения, гроза). Ультразвук >20000 Гц (УЗИ, дефектоскопия, мытьё деталей). Эхо — отражение звука. Резонанс: звук усиливается при совпадении частот.", "A = F·s·cosα. При горизонтальном движении F∥s: A = Fs. Пример: тянем ящик с F=50 Н на s=4 м: A=200 Дж. Подъём: A = mgh = 5·9,8·3 = 147 Дж. При угле α=60°, F=100 Н, s=5 м: A = 100·5·cos60° = 250 Дж."] },
+      { id: 20, t: ["Равновесие тел. Центр тяжести. Устойчивость тел.", "Изображение на линзах.", "Задача на тему «Закон Ома для участка цепи»."], a: ["Условие равновесия тела: ΣF=0 (сумма всех сил = 0) и ΣM=0 (сумма моментов сил = 0). Центр тяжести (ЦТ) — точка приложения равнодействующей силы тяжести. Устойчивость: чем ниже ЦТ и шире основание — тем устойчивее тело. Виды равновесия: устойчивое (ЦТ поднимается при отклонении), неустойчивое (ЦТ опускается), безразличное.", "Формула тонкой линзы: 1/f = 1/do + 1/di. Случаи: do>2f → действительное уменьшенное. do=2f → действительное равное. f<do<2f → действительное увеличенное. do<f → мнимое увеличенное (лупа). Увеличение: Г = |di/do|. Для рассеивающей линзы: изображение всегда мнимое, уменьшенное, прямое.", "I = U/R. Пример: R=20 Ом, U=10В: I=0,5А. Последовательно R₁=4 Ом, R₂=6 Ом, R₃=10 Ом, U=40В: R=20 Ом, I=2А. U₁=8В, U₂=12В, U₃=20В."] },
+      { id: 21, t: ["Траектория движения. Путь и перемещение. Прямолинейное движение.", "Математический маятник. Пружинный маятник.", "Задача на тему «Расчёт количества теплоты при парообразовании»."], a: ["Траектория — линия, описываемая телом. Путь s — длина пройденного маршрута (скаляр). Перемещение d — вектор из начального в конечное положение. Равномерное: s = vt, a = 0. Равноускоренное: s = v₀t + at²/2, v = v₀ + at. Среднее: vср = s/t. Мгновенная скорость — скорость в данный момент.", "Математический маятник: T = 2π√(l/g). Зависит от длины нити и g, но НЕ зависит от массы и амплитуды (при малых углах <15°). Пружинный маятник: T = 2π√(m/k). Зависит от массы груза и жёсткости пружины. Оба совершают гармонические колебания: x(t) = A·cos(ωt+φ).", "Парообразование: Q = Lm, где L — удельная теплота парообразования (Дж/кг). Для воды: L = 2,3·10⁶ Дж/кг. Пример: испарить 0,5 кг воды: Q = 2,3·10⁶·0,5 = 1,15·10⁶ Дж = 1150 кДж. При конденсации пара выделяется то же количество теплоты."] },
+      { id: 22, t: ["Простые механизмы. Рычаг. «Золотое правило механики».", "Оптические приборы. Глаз. Очки. Фотоаппарат. Бинокль. Микроскоп. Телескоп.", "Задача на тему «Закон Джоуля-Ленца»."], a: ["Рычаг: F₁·l₁ = F₂·l₂ (правило моментов). Выигрыш в силе: F₂ = F₁·l₁/l₂. Виды: 1-го рода (точка опоры между силами) и 2-го рода (груз между опорой и силой). Золотое правило механики: во сколько раз выигрываем в силе — в столько раз проигрываем в расстоянии. A = const, η < 100% из-за трения. Блок = рычаг, наклонная плоскость.", "Глаз: роговица + хрусталик (переменное f) + сетчатка. Близорукость (изображение перед сетчаткой) → рассеивающие линзы (−). Дальнозоркость (за сетчаткой) → собирающие (+). Фотоаппарат: объектив (f = const) + матрица. Микроскоп: объектив (f₁ мало) + окуляр (лупа). Телескоп: объектив (f₁ велико) + окуляр.", "Закон Джоуля-Ленца: Q = I²·R·t = U²t/R = UIt (Дж). Тепло выделяется в проводнике с током. Пример: R=10 Ом, I=3А, t=2мин=120с: Q=3²·10·120=10800 Дж=10,8 кДж. Применение: электронагреватели, предохранители."] },
+      { id: 23, t: ["Физические явления. Физические величины. Единицы измерения.", "Длина и скорость механической волны.", "Лаб. работа «Сборка электрической цепи и измерение силы тока в её различных участках»."], a: ["Физическое явление — изменение, происходящее с телом (движение, нагревание). Физическая величина — измеримое свойство. Система СИ: основные единицы — метр (м), килограмм (кг), секунда (с), ампер (А), кельвин (К), моль (моль), кандела (кд). Все остальные — производные. Метод измерений: прямые и косвенные. Погрешность = отклонение от истинного значения.", "Механическая волна: λ = v·T = v/f. Скорость v = λ/f = λ/T. Длина волны λ — расстояние между двумя соседними точками, колеблющимися в одной фазе. Для звука: λ = 340/f. При f=1000 Гц: λ = 0,34 м. Волна переносит энергию, но не переносит вещество.", "Амперметр включается последовательно в цепь (малое внутреннее сопротивление). В последовательной цепи: I одинаков во всех участках. В параллельной: I = I₁+I₂+... В работе собираем цепь: источник тока → ключ → амперметр → нагрузка. Измеряем I на разных участках."] },
+      { id: 24, t: ["Количество теплоты. Удельная теплоёмкость. Калориметр.", "Фотоэффект и его применения. Фотоэлементы.", "Лаб. работа «Определение массы тел при помощи весов»."], a: ["Количество теплоты Q = cmΔt (Дж), где c — удельная теплоёмкость (Дж/(кг·К)), m — масса (кг), Δt — изменение температуры. Для воды c = 4200 Дж/(кг·К). Калориметр — прибор для измерения теплоты: тело помещают в воду, по нагреву воды находят Q. Закон сохранения Q: Q₁(отдала) = Q₂(получила).", "Фотоэффект — вырывание электронов из металла под действием света (открыт Герцем, объяснён Эйнштейном). Уравнение Эйнштейна: hf = A + Ek, где hf — энергия фотона, A — работа выхода, Ek — кинетическая энергия электрона. Красная граница: fmin = A/h. Применение: солнечные батареи, фотодиоды, камеры, фотоэлементы.", "Рычажные весы: уравновесить тело гирями → масса тела = масса гирь. Электронные весы: деформация тензодатчика. Погрешность взвешивания. Наименьшее деление гирь учитывать."] },
+      { id: 25, t: ["Скорость. Единицы скорости. Мгновенная скорость.", "Вынужденные колебания. Резонанс.", "Лаб. работа «Градуирование пружины и измерение сил динамометром»."], a: ["Средняя скорость: vср = s/t (м/с). Мгновенная скорость — предел средней скорости при Δt→0 (производная пути по времени). Единицы: м/с, км/ч, см/с. 1 м/с = 3,6 км/ч. Скорость — вектор: имеет направление и модуль. Относительная скорость: при движении навстречу складываются, при движении в одну сторону — вычитаются.", "Вынужденные колебания поддерживаются периодической внешней силой частотой fвн. Амплитуда зависит от fвн. Резонанс: при fвн = f₀ (собственной частоте) амплитуда максимальна. Применение: настройка радиоприёмника (электрический резонанс). Опасность: разрушение мостов, зданий (вынужденные механические колебания в резонансе).", "Динамометр — пружинный прибор для измерения сил. Градуирование: подвешиваем гири известной массы, отмечаем деления. F = mg. Цена деления = ΔF/Δn. После градуировки измеряем неизвестные силы."] },
+      { id: 26, t: ["Теплопередача и её виды. Теплопроводность. Конвекция. Излучение.", "Строение атома. Электронные оболочки. Спектры.", "Лаб. работа «Определение размеров малых тел»."], a: ["Теплопроводность: передача тепла через вещество без его переноса (молекула к молекуле). Лучшие проводники: металлы. Конвекция: перенос тепла потоками вещества (вверх нагретое, вниз холодное). Бывает: естественная и принудительная. Излучение: передача тепла электромагнитными волнами (ИК) без вещества. Все тела излучают и поглощают. Тёмные тела лучше поглощают и излучают.", "Атом: ядро (протоны Z + нейтроны N) + электронная оболочка. Ядро удерживается ядерными силами. Электроны на оболочках: 2n². Спектр — набор длин волн, излучаемых атомом. Линейчатый спектр — уникален для каждого элемента (спектральный анализ). Эмиссионный и поглощения спектры. Опыт Резерфорда (1911) → планетарная модель атома.", "Метод рядов: выложить N тел вплотную, измерить общую длину L. d = L/N. Погрешность уменьшается с увеличением N. Также: кольцо масла на воде (1 молекула = монослой), оценка размера молекулы."] },
+      { id: 27, t: ["Тело. Вещество. Материя. Строение вещества. Молекулы.", "Поперечные и продольные волны. Отражение и преломление волны.", "Задача на тему «Удельная теплота сгорания топлива»."], a: ["Материя — всё, что существует (вещество + поле). Вещество состоит из молекул и атомов. Молекула — наименьшая частица, сохраняющая химические свойства. Основные положения МКТ: 1) вещество дискретно; 2) молекулы в постоянном движении; 3) между молекулами — силы притяжения и отталкивания (на расстоянии ~d₀ — равны). Размер молекулы ≈10⁻¹⁰ м.", "Поперечная волна: колебания ⊥ направлению распространения (свет, волны на воде). Продольная: колебания ∥ направлению (звук, сжатия/разрежения). Отражение: угол падения = углу отражения. Преломление: sinα/sinβ = n₂/n₁ = v₁/v₂. Стоячие волны: при наложении двух встречных волн одинаковой f — узлы и пучности.", "Теплота сгорания: Q = qm, где q — удельная теплота сгорания (Дж/кг). Бензин: q=4,4·10⁷ Дж/кг. Дрова: q=10⁷ Дж/кг. Пример: сожгли 2 кг бензина: Q = 4,4·10⁷·2 = 8,8·10⁷ Дж = 88 МДж."] },
+      { id: 28, t: ["Внутренняя энергия. Виды изменения внутренней энергии.", "Открытие явления радиоактивности. Альфа, бета и гамма излучения.", "Задача на тему «Закон преломления света»."], a: ["Внутренняя энергия U — сумма кинетической энергии теплового движения всех молекул и потенциальной энергии их взаимодействия. Способы изменения U: теплообмен (Q, передача тепла без совершения работы) и совершение работы (A, сжатие/расширение). 1-е начало термодинамики: ΔU = Q + A.", "Радиоактивность открыта Беккерелем (1896). α-излучение: ядра гелия ⁴₂He, пробег в воздухе ~5см, задерживается листом бумаги. β-излучение: электроны или позитроны, пробег до нескольких метров, задерживается алюминием. γ-излучение: фотоны высокой энергии, проникает через вещество, задерживается свинцом или бетоном. Применение: медицина, энергетика.", "Закон Снеллиуса: n₁sinα = n₂sinβ. Показатель n = c/v = sinα/sinβ. Пример: свет из воздуха (n₁=1) в стекло (n₂=1,5), α=30°. sinβ = sin30°/1,5 = 0,5/1,5 = 0,333. β = arcsin(0,333) ≈ 19,4°."] },
+      { id: 29, t: ["Механическое движение. Материальная точка. Точка отсчёта.", "Механическое колебание. Амплитуда, период, частота. Свободное и вынужденное колебание.", "Задача на тему «Расчёт количества теплоты»."], a: ["Материальная точка — тело, размерами которого можно пренебречь (размер << расстояние). Система отсчёта = тело отсчёта + система координат + часы. Механическое движение — изменение положения тела относительно других тел. Относительность движения: одно и то же тело движется по-разному в разных системах отсчёта.", "Механическое колебание — периодическое движение около положения равновесия. Амплитуда A — максимальное отклонение (м). Период T — время одного полного колебания (с). Частота f = 1/T (Гц). ω = 2πf (рад/с). Свободные колебания: без внешних сил (затухают). Вынужденные: под действием периодической силы (не затухают при fвн ≠ f₀). Уравнение: x = A·cos(ωt+φ).", "Нагрев/охлаждение: Q = cmΔt. Плавление/затвердевание: Q = λm. Парообразование/конденсация: Q = Lm. Пример: нагреть 2 кг воды с 20°C до 100°C: Q = 4200·2·80 = 672 000 Дж. Испарить: Q₂ = 2,3·10⁶·2 = 4 600 000 Дж. Итого: 5 272 000 Дж."] },
+      { id: 30, t: ["Сила тока и её единицы измерения. Амперметр.", "Состав атомного ядра. Протоны и нейтроны. Изотопы.", "Лаб. работа «Наблюдение отвердевания и плавления тел»."], a: ["Сила тока I = q/t = Δq/Δt (А, ампер). Ток — упорядоченное движение заряженных частиц. 1 А = 1 Кл/с. Амперметр включается последовательно в цепь, имеет малое внутреннее сопротивление (≈0). Виды: стрелочный, цифровой. Нельзя подключать параллельно (сгорит).", "Ядро атома = протоны (p, заряд +e, масса 1а.е.м.) + нейтроны (n, заряд 0, масса 1а.е.м.). Число протонов Z = атомный номер = число электронов. Массовое число A = Z + N. Изотопы — атомы одного элемента с разным N (и A), но одинаковым Z. Пример: ¹H, ²H (дейтерий), ³H (тритий). Радиоактивные изотопы — применение в медицине.", "График плавления: горизонтальный участок при температуре плавления (T = const, несмотря на нагрев) — кристаллическая решётка разрушается. Q плавл = λm. Для льда: λ = 3,4·10⁵ Дж/кг. Затвердевание: обратный процесс, выделяется та же теплота."] },
+      { id: 31, t: ["Взаимодействие тел. Третий закон Ньютона.", "Электрическое поле. Проводники и диэлектрики в электрическом поле.", "Задача на тему «Определение фокусного расстояния сферического зеркала»."], a: ["3-й закон Ньютона: тела действуют друг на друга с силами, равными по модулю и противоположными по направлению: F₁₂ = −F₂₁. Эти силы: одинаковы по модулю, противоположны по направлению, одинаковой природы, приложены к разным телам (поэтому не уравновешиваются). Примеры: пушка и ядро, ракета и газ.", "Электрическое поле — особый вид материи вокруг заряженных тел. Характеристика: E = F/q (В/м). Линии поля выходят из + и входят в −. Проводники: свободные электроны перераспределяются, поле внутри = 0 (экранирование). Диэлектрики: свободных зарядов нет, поляризуются во внешнем поле. Применение: конденсаторы.", "Формула сферического зеркала: 1/f = 1/do + 1/di, f = R/2 (R — радиус кривизны). Вогнутое зеркало: при do>f — действительное изображение. Знак di: положительный — действительное, отрицательный — мнимое. Из опыта: ставим свечу, двигаем экран до чёткого изображения, измеряем do и di, находим f = do·di/(do+di)."] },
+      { id: 32, t: ["Электризация тел. Два вида заряда и взаимодействие между ними. Закон сохранения электрического заряда. Электроскоп. Проводники и диэлектрики. Полупроводники.", "Магнитные явления вещества. Магнитные поля. Постоянные магниты. Электромагнит и его применение.", "Задача на тему «Определение момента силы»."], a: ["Электризация: трение, соприкосновение, индукция. Два вида заряда: положительный (+) и отрицательный (−). Одноимённые заряды отталкиваются, разноимённые притягиваются. Закон сохранения заряда: суммарный заряд изолированной системы не меняется. Электроскоп — определяет наличие и знак заряда. Проводники: свободные электроны (металлы). Диэлектрики: нет свободных зарядов. Полупроводники (Si, Ge) — промежуточные.", "Магнитное поле создаётся движущимися зарядами (токами). Постоянный магнит: северный (N) и южный (S) полюсы. Одноимённые полюсы отталкиваются, разноимённые — притягиваются. Электромагнит = катушка с железным сердечником + ток. Применение: реле, подъёмные краны, МРТ, электродвигатели. Магнитные линии выходят из N, входят в S.", "Момент силы: M = F·l, где l — плечо (перпендикулярное расстояние от оси вращения до линии действия силы). Единица: Н·м. Условие равновесия рычага: M₁ = M₂, т.е. F₁·l₁ = F₂·l₂. Пример: F₁=20 Н, l₁=0,3 м → M₁=6 Н·м. Для уравновешивания F₂=30 Н → l₂=0,2 м."] },
+      { id: 33, t: ["Электрическое напряжение и его единицы измерения. Вольтметр. Сопротивление. Удельное сопротивление.", "Ядерная реакция. Деление ядра атома.", "Задача на тему «Определение силы тока, напряжения и сопротивления при последовательном соединении проводников»."], a: ["Напряжение U — работа по перемещению единичного заряда: U = A/q (В, вольт). Вольтметр подключается параллельно участку цепи (большое внутреннее сопротивление). Сопротивление R — сопротивление прохождению тока: R = U/I (Ом). Удельное сопротивление ρ (Ом·м): R = ρ·l/S, зависит от материала и температуры. Медь: ρ = 1,7·10⁻⁸ Ом·м. Нихром: ρ = 1,1·10⁻⁶ Ом·м.", "Ядерные реакции: изменение состава ядра. Деление тяжёлых ядер (уран-235, плутоний-239) при захвате нейтрона: ядро делится на два фрагмента + 2–3 нейтрона + энергия (≈200 МэВ). Цепная реакция: нейтроны делят следующие ядра. Критическая масса — минимальная масса для цепной реакции. В реакторе: управляемая цепная реакция (стержни из кадмия или бора поглощают нейтроны).", "Последовательное соединение: R = R₁+R₂+R₃, I = const во всей цепи. U = U₁+U₂+U₃. Пример: R₁=4 Ом, R₂=6 Ом, U=20 В. R=10 Ом. I = U/R = 20/10 = 2 А. U₁ = I·R₁ = 2·4 = 8 В. U₂ = 2·6 = 12 В. Проверка: 8+12=20 В ✓."] },
+      { id: 34, t: ["Взаимодействие тел. Третий закон Ньютона. Нютоннинг учинчи қонуни.", "Оптика. Световые явления. Источники света.", "Задача на тему «Определение фокусного расстояния сферического зеркала»."], a: ["3-й закон Ньютона: F₁₂ = −F₂₁. Силы всегда попарны, приложены к РАЗНЫМ телам. Не уравновешивают друг друга! Примеры: при плавании (рука толкает воду назад → вода толкает вперёд), при стрельбе (пуля вылетает вперёд, ружьё отдаёт назад), ракетный двигатель (газы назад → ракета вперёд — реактивное движение).", "Источники света: первичные (тела, самостоятельно излучающие — Солнце, лампа, свечка) и вторичные (отражают свет — Луна, планеты). Точечный и протяжённый источник. Тень и полутень. Солнечное затмение (Луна между Землёй и Солнцем). Лунное затмение (Земля между Солнцем и Луной). Световой луч — прямолинейное распространение в однородной среде.", "Сферическое зеркало: вогнутое (F = R/2, собирающее) и выпуклое (рассеивающее). Формула: 1/f = 1/do + 1/di. При do=2f: di=2f, изображение равное. При do>2f: di<2f, изображение уменьшенное. При f<do<2f: di>2f, увеличенное. Из опыта: f = do·di/(do+di). Применение: прожекторы (вогнутое), автомобильные зеркала (выпуклое)."] },
+    ];
+
+    const BIO = [
+      { id: 1, t: ["История развития анатомии, физиологии и гигиены.", "Сезонные изменения в жизни животных.", "Продолжительность жизни растений."], a: ["Анатомия — наука о строении тела. Физиология — о функциях органов. Гигиена — о сохранении здоровья. Основоположники: Гиппократ (медицина), Везалий (анатомия — «О строении человеческого тела»), Гарвей (кровообращение), Сеченов и Павлов (физиология НС). Методы исследования: вскрытие, рентген, МРТ, УЗИ, эксперимент.", "Сезонные изменения связаны с изменением температуры, светового дня и доступности пищи. Перелёты птиц: при сокращении светового дня → миграция на юг. Спячка: накопление жира, снижение температуры тела — медведь, ёж, суслик. Линька: смена летнего меха на зимний (гуще, светлее). Размножение — в определённый сезон (весна–лето).", "Однолетние растения живут 1 год (пшеница, кукуруза). Двулетние — 2 года (морковь, свёкла). Многолетние: травы (одуванчик — до 10 лет), кустарники (шиповник — 20–30 лет), деревья (дуб — до 1000 лет). Самые долгоживущие деревья: секвойя — до 3000–4000 лет. Продолжительность жизни определяется генетически и условиями среды."] },
+      { id: 2, t: ["Газообмен в лёгких и тканях.", "Тип моллюски, или мягкотелые. Значение и общие черты.", "Болезнетворные бактерии."], a: ["В альвеолах лёгких: O₂ диффундирует из воздуха в кровь (концентрация O₂ высокая в альвеолах, низкая в крови). CO₂ идёт из крови в альвеолы. Площадь альвеол ≈100 м². В тканях: O₂ из крови → в клетки, CO₂ из клеток → в кровь. Перенос: O₂ в виде оксигемоглобина (HbO₂), CO₂ — в виде карбогемоглобина и гидрокарбонатов.", "Моллюски — мягкотелые беспозвоночные. Общие черты: несегментированное тело (голова, туловище, нога), мантия выделяет раковину. Классы: Брюхоногие (улитки), Двустворчатые (устрицы, мидии — без головы, фильтраторы), Головоногие (кальмар, осьминог — без раковины, хищники). Значение: пища, жемчуг, перламутр. В РТ: прудовики в реках.", "Болезнетворные бактерии вызывают: холеру (Vibrio cholerae — через воду), туберкулёз (Mycobacterium tuberculosis — через воздух), ангину (Streptococcus), сальмонеллёз (через пищу). Профилактика: мытьё рук, термическая обработка пищи, чистая вода, прививки (БЦЖ от туберкулёза). Лечение: антибиотики."] },
+      { id: 3, t: ["Регуляция дыхания. Оказание первой помощи при остановке дыхания.", "Тип Кольчатые черви.", "Грибы-дрожжи."], a: ["Дыхательный центр — в продолговатом мозге. Реагирует на ↑CO₂ в крови → вдох. Рецепторы в аорте и сонных артериях. ЧД в покое — 16–18 вд/мин. Произвольная регуляция возможна (кора мозга). Первая помощь при остановке дыхания: 1) Уложить пострадавшего; 2) Запрокинуть голову, открыть рот; 3) Искусственное дыхание «рот в рот»; 4) Непрямой массаж сердца (30 нажатий : 2 вдоха).", "Кольчатые черви (Annelida): тело из одинаковых сегментов. Дождевой червь: дышит кожей, гермафродит, слепые глаза. Роль: рыхлит почву, повышает её плодородие. Пиявки: эктопаразиты, медицинское применение. Полихеты (морские): параподии. Круглые черви — отдельный тип. Нематоды: аскарида — в кишечнике человека.", "Дрожжи (Saccharomyces cerevisiae) — одноклеточные грибы-эукариоты. Брожение: C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂. CO₂ поднимает тесто → хлебопечение. Спирт → виноделие, пивоварение. Размножение: почкование. Богаты витаминами группы B. При доступе O₂ — аэробное дыхание."] },
+      { id: 4, t: ["Ткани и органы. Система органов.", "Отряд хищных животных.", "Плоды и семена."], a: ["Ткань — группа клеток, сходных по строению и функции. Виды: эпителиальная (покров, железы), соединительная (кровь, хрящ, кость, жировая), мышечная (скелетная, гладкая, сердечная), нервная (нейроны + глия). Орган — структура из нескольких тканей, выполняет определённую функцию. Система органов — несколько органов с единой функцией (пищеварительная, дыхательная и т.д.).", "Хищные млекопитающие (Carnivora): питаются животной пищей. Приспособления: острые клыки и когти, развитый нюх и слух. Собакообразные: волк, лиса, собака. Кошкообразные: лев, тигр, снежный барс (ирбис — символ РТ). Куньи: куница, ласка, барсук. Роль: регуляция численности жертв, санитары природы.", "Плод = стенка завязи (околоплодник) + семена. Сочные: ягода (томат, виноград), костянка (слива, абрикос), яблоко (яблоня). Сухие: боб (горох), стручок (редис), орех (дуб), зерновка (пшеница). Семя = кожура + зародыш + эндосперм. Функция: защита и распространение зародыша."] },
+      { id: 5, t: ["Организм — единое целое. Организм и среда.", "Внешнее строение домашней собаки.", "Распространение плодов и семян."], a: ["Организм — саморегулирующаяся система. Все органы взаимосвязаны. Нервная и эндокринная системы координируют работу органов. Среда обитания влияет на организм (экологические факторы: абиотические — свет, t°, влажность; биотические — взаимодействия с живыми). Организм приспосабливается к среде (адаптации).", "Домашняя собака (Canis lupus familiaris): тело — голова, шея, туловище, 4 конечности, хвост. Покров — шерсть (остевые + пуховые волосы). Зубы: 42 — резцы, клыки, премоляры, моляры. Нюх в 1000 раз острее человека. Слух улавливает ультразвуки. Породы: служебные, охотничьи, декоративные, пастушьи.", "Анемохория (ветром): крылатки клёна/ясеня, парашютики одуванчика. Зоохория (животными): сочные плоды (птицы, звери поедают), цепляющиеся (лопух, репейник — цепляются к шерсти). Гидрохория (водой): кокос, семена ивы. Автохория (саморазбрасывание): бешеный огурец, кислица. Антропохория: сорняки с зерновыми."] },
+      { id: 6, t: ["Общий план строения нервной системы. Рефлекторный принцип работы нервной системы.", "Птицы Таджикистана.", "Разнообразие растений."], a: ["НС = ЦНС (головной + спинной мозг) + ПНС (нервы, узлы). Соматическая НС — скелетные мышцы (произвольно). Вегетативная НС — органы (непроизвольно): симпатическая (стресс) и парасимпатическая (покой). Рефлекторная дуга: рецептор → афферентный нейрон → центр → эфферентный нейрон → эффектор. Рефлекс = ответная реакция на раздражение.", "В РТ >350 видов птиц. Оседлые: воробей, синица, голубь. Перелётные: ласточка (из Африки), аист, утка, журавль. Горные виды: улар (горная индейка), кеклик (куропатка), стриж. Хищные: беркут (охраняемый), балобан, стервятник, чёрный гриф. Водоплавающие: утки, чайки на Кайраккумском водохранилище.", "Царство Растения: Низшие (водоросли — нет тканей/органов) и Высшие (есть ткани и органы). Высшие споровые: мхи, папоротники, хвощи, плауны. Семенные: голосеменные (хвойные, шишки) и покрытосеменные (цветковые, плоды). Покрытосеменные: однодольные (злаки, лилии) и двудольные (розоцветные, бобовые, сложноцветные)."] },
+      { id: 7, t: ["Спинной мозг.", "Хищные птицы.", "Бактерии, их строение и жизнедеятельность."], a: ["Спинной мозг (СМ): в позвоночном канале, длина ≈45 см. Серое вещество (нейроны) — центр безусловных рефлексов. Белое вещество (пути) — передаёт импульсы между ГМ и органами. Рефлексы СМ: коленный, ахиллов, мочеиспускание, дыхание. При повреждении → паралич ниже. 31 пара спинномозговых нервов.", "Дневные хищники (соколообразные): орёл-беркут, сокол-сапсан (самый быстрый, 320 км/ч), ястреб, коршун, гриф. Приспособления: острое зрение (в 8 раз острее человека), загнутый клюв, мощные когти (таланы). Ночные (совообразные): сова, филин — огромные глаза, мягкое бесшумное оперение, асимметричный слух. Значение: уничтожение грызунов.", "Бактерии — прокариоты (нет ядра). ДНК кольцевая (нуклеоид). Размер 0,5–5 мкм. Формы: кокки (шары), бациллы (палочки), спирохеты, вибрионы. Клеточная стенка: муреин. Жгутики — движение. Спора — защитная форма при неблагоприятных условиях. Питание: гетеротрофы (сапрофиты, паразиты) и автотрофы. Размножение: деление каждые 20–30 мин."] },
+      { id: 8, t: ["Головной мозг. Большие полушария головного мозга.", "Особенности внутреннего строения птиц. Органы чувств.", "Лишайники."], a: ["Отделы ГМ: продолговатый (дыхание, ССС), мост, мозжечок (координация), средний (зрение, слух), промежуточный (гипоталамус — терморегуляция, таламус — шлюз), большие полушария (мышление, речь, память). Кора: лобная доля (речь, мышление), теменная (осязание), затылочная (зрение), височная (слух, память). Масса мозга ≈1,3–1,4 кг.", "Птицы теплокровные. Скелет: лёгкие полые кости, киль для крепления мышц. Пищеварение: двойной желудок (железистый + мышечный — зоб). Дыхание: лёгкие + воздушные мешки (двойное дыхание). Сердце 4-камерное. Размножение: яйцо → высиживание. Органы чувств: острое зрение, слух. Температура тела 40–42°C.", "Лишайники — симбиоз гриба и водоросли (или цианобактерии). Гриб: обеспечивает воду и минеральные вещества. Водоросль: фотосинтез (органика). Формы: накипные, листоватые, кустистые (ягель). Растут очень медленно (1–5 мм/год). Индикаторы чистоты воздуха. Значение: пища для оленей (ягель), почвообразование, аптечные (цетрария)."] },
+      { id: 9, t: ["Нарушения деятельности нервной системы и их предупреждение.", "Класс пресмыкающихся. Среда обитания и внешнее строение.", "Растительное сообщество."], a: ["Вредные факторы для НС: алкоголь (гибель нейронов, деградация), никотин (спазм сосудов мозга), наркотики (разрушение синапсов, зависимость). Перегрузки: умственная усталость, стресс. Профилактика: режим дня, сон 8–9 часов, физическая активность, отсутствие вредных привычек, витамины группы B.", "Пресмыкающиеся (рептилии) — первые настоящие наземные позвоночные. Кожа: сухая, покрыта роговыми чешуями (защита от высыхания). Дышат лёгкими. Сердце 3-камерное (у крокодилов — 4-камерное). Температура тела непостоянная. Размножение на суше (яйца в кожистой оболочке). Отряды: чешуйчатые (ящерицы, змеи), черепахи, крокодилы.", "Растительное сообщество (фитоценоз) — совокупность растений, занимающих определённую территорию. Ярусность: 1-й ярус — высокие деревья; 2-й — низкие деревья; 3-й — кустарники; 4-й — травы; 5-й — мхи/лишайники. Виды: лес, луг, степь, пустыня, болото. Взаимосвязи: конкуренция за свет, воду, симбиоз, паразитизм."] },
+      { id: 10, t: ["Организм — единое целое. Гуморальная регуляция функций.", "Отряд чешуйчатые. Подотряд ящерицы.", "Лист и его функции в растениях."], a: ["Организм — единая саморегулирующаяся система. Гуморальная регуляция — через гормоны в крови. Железы: щитовидная (тироксин — обмен), надпочечники (адреналин — стресс), поджелудочная (инсулин — глюкоза), гипофиз (гормон роста). Гормоны действуют медленнее нервных сигналов, но охватывают весь организм.", "Ящерицы — наиболее многочисленный отряд рептилий. Тело покрыто чешуями. Конечности — 5 пальцев с когтями. Подвижные веки. Автотомия — отбрасывание хвоста. Агама, варан, круглоголовка, гекко — виды РТ. Питаются насекомыми, мелкими позвоночными. Змеи отличаются: нет конечностей, нет подвижных век, раздвоенный язык.", "Лист: пластинка + черешок + прилистники. Строение пластинки: кожица (устьица — газообмен и испарение), палисадный мезофилл (фотосинтез), губчатый мезофилл (газообмен), жилки (ксилема — вода, флоэма — органика). Функции: фотосинтез, газообмен, транспирация (испарение воды — 'тяга' для подъёма воды)."] },
+      { id: 11, t: ["Органы дыхания.", "Класс насекомые. Майский жук. Место обитания и внешнее строение.", "Роль бактерий в природе и жизни человека."], a: ["Органы дыхания: носовая полость (очищение, согревание воздуха) → глотка → гортань (голосовые связки) → трахея → бронхи → альвеолы лёгких. Жизненная ёмкость лёгких ≈3,5–5 л. Вдох: диафрагма опускается + рёбра поднимаются → объём грудной клетки увеличивается → воздух входит. Выдох: пассивный (мышцы расслабляются).", "Майский жук (Melolontha) — жесткокрылое. Покров: хитиновый экзоскелет. Тело: голова (усики, сложные глаза, ротовой аппарат грызущий) + грудь (3 пары ног + 2 пары крыльев: надкрылья + перепончатые) + брюшко. Полное превращение: яйца → личинка в почве (3 года, поедает корни) → куколка → жук (поедает листья). Вредитель.", "Полезные бактерии: сапрофиты — разлагают органику → минеральные соли → круговорот веществ. Азотфиксаторы (Rhizobium на корнях бобовых) — переводят N₂ воздуха в нитраты, обогащают почву. Молочнокислые — кефир, йогурт, сыр, квашение. В медицине: антибиотики из актиномицетов. Болезнетворные — туберкулёз, холера."] },
+      { id: 12, t: ["Движение крови по сосудам. Лимфообращение.", "Отряд двукрылые. Отряд перепончатокрылые.", "Побег и почки. Развитие побега."], a: ["Кровь движется по замкнутой системе. Большой круг: левый желудочек → аорта → капилляры тела → вены → правое предсердие. Малый круг: правый желудочек → лёгочная артерия → лёгкие → лёгочные вены → левое предсердие. Скорость в аорте ≈0,5 м/с, в капиллярах ≈0,5–1 мм/с. Лимфа: тканевая жидкость → лимфатические капилляры → лимфоузлы (иммунитет) → кровь.", "Двукрылые: мухи, комары, мошки — 1 пара крыльев (вторая → жужжальца). Ротовые аппараты: лижущий (муха), колющий (комар). Переносят болезни: малярия (самка комара Anopheles), дизентерия (муха). Перепончатокрылые: пчёлы, осы, муравьи, шмели — 2 пары прозрачных крыльев. Общественные насекомые. Пчела — важный опылитель.", "Побег = стебель + листья + почки. Почка — зачаточный побег: снаружи почечные чешуи, внутри — зачаточный стебель и листья. Верхушечные почки — рост в длину. Пазушные (боковые) — ветвление. Вегетативные и цветочные почки. Спящие почки — прорастают при повреждении главного побега. Листовой рубец — след прикрепления листа."] },
+      { id: 13, t: ["Мочевыделительная система.", "Классификация животных.", "Кукуруза — растение, имеющее пищевую и техническую ценность, а также пища для скота."], a: ["Органы: почки (главные), мочеточники, мочевой пузырь, мочеиспускательный канал. Нефрон — структурная единица: клубочек (фильтрация) + канальцы (реабсорбция). Первичная моча — 180 л/сут; после реабсорбции → вторичная моча ≈1,5 л/сут. Выводятся: мочевина, соли, лишняя вода. Регуляция: АДГ (антидиуретический гормон) из гипофиза.", "Систематика Карла Линнея: Царство → Тип → Класс → Отряд → Семейство → Род → Вид. Пример: человек — Животные → Хордовые → Млекопитающие → Приматы → Гоминиды → Homo → H. sapiens. Бинарная номенклатура: два латинских слова (Homo sapiens). Основа систематики — морфологическое, генетическое сходство.", "Кукуруза (Zea mays) — злак (однодольное). Стебель-соломина, до 3–4 м. Листья широкие, линейные. Плод — зерновка. Мужские цветки — метёлка (вверху), женские — початок (пазуха листа). Перекрёстное опыление ветром. Состав: крахмал, белок, масло, витамины. Применение: корм скоту, кукурузная мука, масло, крахмал, этанол. Важная культура в РТ."] },
+      { id: 14, t: ["Мышцы и их функции. Работа мышц.", "Рыбы. Речной окунь — представитель костных рыб.", "Фотосинтез. Образование крахмала в листьях."], a: ["Мышцы: скелетные (произвольные, поперечнополосатые), гладкие (непроизвольные — стенки органов), сердечная (непроизвольная, поперечнополосатая). Работа мышцы: нервный импульс → выброс Ca²⁺ → скользящее движение актина по миозину → сокращение. Динамическая работа (движение) и статическая (удержание позы). Гипертрофия при тренировках.", "Окунь — типичная костная рыба. Обтекаемое тело, чешуя (защита). Жабры под жаберными крышками. Плавники: парные (грудные, брюшные) + непарные (спинные, хвостовой, анальный). Плавательный пузырь — регуляция глубины. Боковая линия — орган чувств для воды. Двухкамерное сердце (1 круг кровообращения). Температура тела = температура воды.", "Фотосинтез: 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂ (на свету, в хлоропластах с хлорофиллом). Световая фаза: расщепление воды, образование АТФ и НАДФН, выделение O₂. Тёмная фаза (цикл Кальвина): CO₂ + АТФ → глюкоза → крахмал. Крахмал накапливается в хлоропластах днём, ночью растворяется и транспортируется. Опыт Сакса: освещённый лист + йод → синеет (крахмал)."] },
+      { id: 15, t: ["Состав и функции крови. Плазма крови.", "Ланцетник-низшее хордовое животное.", "Многоклеточные нитчатые зелёные водоросли."], a: ["Кровь = плазма (55–60%) + форменные элементы (40–45%). Плазма: вода 90%, белки (альбумины, глобулины, фибриноген), глюкоза, гормоны, соли. Эритроциты: безъядерные, содержат гемоглобин, переносят O₂ и CO₂, 4–5 млн/мкл. Лейкоциты: с ядром, 5–9 тыс/мкл, иммунитет. Тромбоциты: 200–400 тыс/мкл, свёртывание. Группы крови: I(O), II(A), III(B), IV(AB). Резус-фактор.", "Ланцетник — низшее хордовое (класс Головохордовые). Хорда сохраняется всю жизнь (у других → позвоночник). Нет черепа, жабры (жаберные щели), трубчатая НС над хордой, сегментированные мышцы. Живёт в морском прибрежном песке. Переходная форма между беспозвоночными и позвоночными. Маленький (5 см), питается фильтрацией.", "Нитчатые зелёные водоросли: спирогира, улотрикс. Клетки соединены в нити. Хлоропласт спирогиры — лентовидный, спирально закручен (спирогира). Размножение: вегетативное (разрыв нити), бесполое (зооспоры), половое (конъюгация у спирогиры). Обитают в стоячих и медленнотекущих водоёмах. Зелёный налёт на камнях и дне. Важны как продуценты O₂ и звено пищевой цепи."] },
+      { id: 16, t: ["Эритроциты. Переливание крови.", "Тутовый шелкопряд и шелководство.", "Семейство тыквенных."], a: ["Эритроциты: безъядерные (у человека), двояковогнутый диск (↑ площадь поверхности), гемоглобин (Hb). Hb + O₂ = оксигемоглобин (ярко-красный). Жизнь ≈120 дней, образуются в красном костном мозге, разрушаются в селезёнке. Переливание крови: важна совместимость групп крови и Rh. I группа — универсальный донор (нет А и В антигенов). IV — универсальный реципиент.", "Тутовый шелкопряд (Bombyx mori) — бабочка, личинка питается листьями шелковицы (тута). Гусеница перед окукливанием плетёт кокон из одной нити (300–900 м). Из кокона — натуральный шёлк. Разводится в Китае >5000 лет. В Таджикистане: шелководство — важная отрасль, шёлковые ткани (атлас, чесуча).", "Тыквенные (Cucurbitaceae): лианы с усиками. Плод — тыквина (многосемянный, ложная ягода). Представители: тыква, арбуз, дыня, огурец, кабачок. Однодомные: мужские и женские цветки на одном растении, опыление насекомыми. Питательная ценность: арбуз — 90% воды + сахара; тыква — каротин, витамин C; огурец — минералы."] },
+      { id: 17, t: ["Лейкоциты. Иммунитет.", "Медоносная пчела.", "Культурные растения Республики Таджикистан."], a: ["Лейкоциты (белые кровяные тельца): с ядром. Виды: нейтрофилы (фагоцитоз бактерий), лимфоциты (B — антитела, T — клеточный иммунитет), моноциты (фагоцитоз). Иммунитет: врождённый (кожа, слизь, фагоцитоз) и приобретённый (антитела после болезни или прививки). Вакцина → организм вырабатывает антитела без болезни. Антитела — белки, нейтрализующие конкретные чужеродные агенты (антигены).", "Медоносная пчела (Apis mellifera): семья — матка (1), трутни (самцы, для оплодотворения), рабочие пчёлы (самки, бесплодные). Строение пчелы: 3 пары ног (корзиночки для пыльцы), 2 пары крыльев, жало. Продукты: мёд (из нектара), воск, прополис, маточное молочко, пчелиный яд. Опыление: 80% цветковых растений зависят от пчёл.", "В РТ важнейшие культурные растения: хлопчатник (волокно, масло — «белое золото»), пшеница (хлеб), рис, кукуруза, виноград, абрикос (урюк), персик, гранат, инжир. Цитрусовые в Худжанде. Развитие садоводства и виноградарства в долинах. Орошение — необходимость в засушливом климате."] },
+      { id: 18, t: ["Кровообращение. Движение крови в организме.", "Многообразие насекомых, их роль в природе и жизни человека.", "Цветок. Значение цветка в жизни растений."], a: ["Сердце — полый мышечный орган: 2 предсердия + 2 желудочка. Клапаны: митральный, трёхстворчатый, аортальный, лёгочный. Систола — сокращение (выброс крови), диастола — расслабление. ЧСС ≈70 уд/мин. Большой круг: левый желудочек → аорта → органы → вены → правое предсердие. Малый круг: правый желудочек → лёгкие → левое предсердие.", "Насекомые (Insecta): >1 млн видов. Полезные: опылители (пчёлы, шмели, бабочки), энтомофаги (жужелицы, божья коровка), шелководство. Вредители: саранча (уничтожает посевы), колорадский жук, тля, клещи. Переносчики болезней: комар — малярия, муха — дизентерия. Хищные насекомые регулируют численность вредителей.", "Цветок — орган полового размножения покрытосеменных. Части: чашелистики + лепестки (привлечение опылителей) + тычинки (пыльник+нить, мужской орган) + пестик (рыльце+столбик+завязь, женский орган). Опыление: насекомыми (крупные, яркие цветки, нектар) и ветром (мелкие, без запаха). После оплодотворения: завязь → плод, семязачатки → семена."] },
+      { id: 19, t: ["Работа сердца.", "Размножение и развитие насекомых.", "Бактерии, их строение и жизнедеятельность."], a: ["Работа сердца автоматична (синусовый узел). Фазы сердечного цикла: 0,1 с — систола предсердий → 0,3 с — систола желудочков → 0,4 с — общая диастола (всё расслаблено). ЧСС ≈70/мин. Ударный объём ≈70 мл. МОК = УО × ЧСС = 5 л/мин. Регуляция: нервная (вагус тормозит, симпатика ускоряет) и гуморальная (адреналин ускоряет). ЭКГ фиксирует активность.", "Полное превращение (голометаболия): яйцо → личинка (гусеница) → куколка → имаго. Куколка — стадия полного преобразования органов. Примеры: бабочка, жук, муха, пчела. Неполное превращение (гемиметаболия): яйцо → нимфа (похожа на взрослого) → имаго. Нет куколки. Примеры: кузнечик, таракан, клоп, стрекоза. Нимфа отличается от имаго только размером и недоразвитыми крыльями.", "Бактерии — прокариоты. Клеточная стенка: пептидогликан (муреин). Мембрана, цитоплазма, нуклеоид (кольцевая ДНК), рибосомы. Нет ядра, митохондрий, ЭПС. Жгутики — движение. Спора — защита при неблагоприятных условиях. Питание: автотрофы (хемосинтез, фотосинтез) и гетеротрофы (сапрофиты, паразиты). Размножение делением каждые 20–30 мин."] },
+      { id: 20, t: ["Положение человека в системе животного мира.", "Крупный и мелкий рогатый скот.", "Систематика растений."], a: ["Человек — Царство Животные, Тип Хордовые, Класс Млекопитающие, Отряд Приматы. Признаки животных: гетеротрофность, движение. Признаки хордовых: хорда (→ позвоночник), нервная трубка. Признаки млекопитающих: теплокровность, живорождение, молоко. Признаки приматов: 5 пальцев, стереоскопическое зрение, большой мозг. Отличия: прямохождение, речь, труд, мышление.", "КРС (коровы, буйволы, яки): молоко, мясо, кожа, тягловая сила. В горах РТ — яки (Памир). МРС (овцы, козы): шерсть, молоко, мясо. Каракульская овца — ценный каракуль (шкурки ягнят). Кормление: люцерна, клевер, злаки. Ветеринарный контроль — профилактика болезней. Животноводство — важная отрасль экономики РТ.", "Линней: Царство → Тип → Класс → Порядок (Отряд) → Семейство → Род → Вид. Бинарная номенклатура: Pinus sylvestris — сосна обыкновенная. Покрытосеменные классы: Двудольные (2 семядоли, сетчатые жилки, цветок с 4–5 лепестками: яблоня, роза, картофель) и Однодольные (1 семядоля, параллельные жилки, 3-членный цветок: пшеница, тюльпан)."] },
+      { id: 21, t: ["Строение и функции кожи. Гигиена кожи. Первая помощь при обморожениях и ожогах.", "Охрана животного мира.", "Овощные растения Республики Таджикистан."], a: ["Строение кожи: эпидермис (многослойный — защита, пигмент меланин), дерма (коллаген + эластин, сальные и потовые железы, волосяные фолликулы, нервные окончания), гиподерма (жировая клетчатка). Функции: защита, терморегуляция, тактильное восприятие, выделение пота, синтез витамина D. При ожоге: охладить водой. При обморожении: осторожно согреть (не тереть!).", "Охрана животного мира: Красная книга РТ включает снежного барса, архара, марала, сурка Мензбира, выдру. Меры: заповедники (Тигровая балка, Рамит, Зоркуль), национальные парки, охотничьи правила, запрет браконьерства. Международный уровень: СИТЕС — конвенция о торговле видами. Восстановление: программы разведения.", "Овощные культуры РТ: томат, перец, баклажан (семейство паслёновых), огурец, арбуз, дыня (тыквенные), морковь, свёкла (зонтичные/маревые), лук, чеснок (луковые). Таджикский дастархан: плов (рис + морковь + лук), шурпо. Высокое содержание витаминов в овощах. Выращивание в долинах при орошении."] },
+      { id: 22, t: ["Орган слуха. Предупреждение нарушений слуха.", "Зоология — наука о животных.", "Лишайники и их строение."], a: ["Орган слуха — ухо. Строение: наружное ухо (ушная раковина + слуховой проход) → барабанная перепонка → среднее ухо (молоточек, наковальня, стремечко) → внутреннее ухо (улитка — слух, полукружные каналы — равновесие). Слуховой нерв → височная доля коры. Диапазон слуха: 20–20000 Гц. Профилактика: беречь от шума, не использовать острые предметы.", "Зоология — наука о животных. Разделы: систематика (классификация), морфология (строение), физиология (функции), экология (взаимосвязи со средой), этология (поведение). Царство Животные: беспозвоночные и позвоночные. Признаки животных: гетеротрофность, движение, раздражимость, клетки без клеточной стенки.", "Лишайники — симбиоз гриба (обеспечивает воду и минералы) и водоросли/цианобактерии (фотосинтез). Тело — таллом. Виды: накипные (на коре, камнях — Lecanora), листоватые (Parmelia), кустистые (ягель — Cladonia). Размножение: фрагментами, соредиями (споры гриба + клетки водоросли). Индикаторы чистоты воздуха."] },
+      { id: 23, t: ["Безусловные и условные рефлексы, их значение.", "Красная книга Таджикистана.", "Вегетативное размножение растений."], a: ["Безусловные рефлексы: врождённые, постоянные, не требуют обучения. Центры: спинной мозг и стволовые отделы ГМ. Примеры: коленный, мигательный, сосательный. Условные рефлексы: приобретённые в процессе жизни, временные, угасают без подкрепления. Центры: кора больших полушарий. Формируются при сочетании безусловного раздражителя с условным. Значение: приспособление к среде, обучение.", "Красная книга РТ — перечень редких и исчезающих видов. Животные: снежный барс (ирбис), архар (горный баран), марал, выдра речная, сурок Мензбира, многие птицы (беркут, сокол-балобан). Растения: тюльпан Кауфмана, арча зеравшанская, снежный лотос. Красная книга — юридическая основа для охраны видов.", "Вегетативное размножение: новый организм из части материнского (без семян). Способы: черенкование (стеблевые — смородина; листовые — фиалка; корневые — одуванчик), клубнями (картофель), луковицами (лук, тюльпан), ризомами (корневищами) — ландыш, пырей, усами (клубника). Преимущество: быстро, сохраняет признаки родителя. Применяется в садоводстве."] },
+      { id: 24, t: ["Органы размножения. Половое созревание.", "Животный мир и хозяйственная деятельность человека.", "Семейство эбеновые и мольвовые."], a: ["Мужские органы: яички (сперматозоиды + тестостерон), семенные пузырьки, предстательная железа. Женские: яичники (яйцеклетки + эстроген, прогестерон), маточные трубы, матка, влагалище. Половое созревание у девочек: 11–13 лет. У мальчиков: 13–15 лет. Гипофиз → ФСГ, ЛГ → стимуляция половых желёз. Личная гигиена — обязательна.", "Хозяйственная деятельность человека влияет на животный мир: вырубка лесов → потеря местообитаний; охота и браконьерство → сокращение численности; загрязнение водоёмов → гибель рыб; введение инвазивных видов → вытеснение местных. Меры охраны: заповедники, Красные книги, международные конвенции (СИТЕС), восстановительные программы.", "Эбеновые (Ebenaceae): дерево эбен — очень твёрдая тёмная древесина (мебель, музыкальные инструменты). Хурма — съедобный плод. В РТ: хурма (Diospyros lotus) дикая и культурная. Мольвовые (Oleaceae): ясень, олива, сирень, ясмин. Олива — ценная пищевая культура (масло). В РТ: ясень сибирский в горах."] },
+      { id: 25, t: ["Строение органа зрения. Предупреждение нарушений зрения.", "Взаимоотношения животных среды.", "Вегетативное размножение растений корнями и листьями."], a: ["Орган зрения — глаз. Оболочки: склера (белая, защита), роговица (прозрачная, преломление), сосудистая (питание), сетчатка (палочки — сумеречное зрение, колбочки — цвет). Хрусталик — аккомодация (изменение кривизны). Стекловидное тело, водянистая влага. Зрительный нерв → затылочная кора. Близорукость → вогнутые линзы. Дальнозоркость → выпуклые. Профилактика: освещение, режим, гимнастика.", "Межвидовые отношения: хищничество (лев–антилопа), паразитизм (глист–человек), конкуренция (волк–лиса за добычу), мутуализм/симбиоз (лишайники), комменсализм (рыба-прилипала). Внутривидовые: конкуренция за территорию, самок, пищу. Взаимодействия регулируют численность видов и структуру биоценоза.", "Корневые черенки: малина, шиповник, одуванчик — кусочки корня с почкой. Корневая поросль: вишня, слива, осина. Листовые черенки: фиалка, бегония — лист в почве → дочернее растение. Листовыми выводковыми почками: каланхоэ. Все эти способы сохраняют генотип родителя. Применяют в декоративном садоводстве."] },
+      { id: 26, t: ["Изменение питательных веществ в кишечнике.", "Тип Кишечнополостные. Особенности внутреннего строения гидры.", "Пшеница — важнейшая зерновая культура."], a: ["В тонком кишечнике (5–7 м): поджелудочный сок (трипсин — белки, липаза — жиры, амилаза — крахмал), желчь (эмульгирует жиры), кишечный сок. Всасывание: аминокислоты + глюкоза → в кровь; жирные кислоты → в лимфу. Ворсинки (≈40 млн) увеличивают площадь всасывания в 600 раз. В толстом кишечнике: всасывание воды, формирование кала, бактериальная флора.", "Гидра (Hydra) — пресноводное кишечнополостное. Тело: 2 слоя клеток — эктодерма и энтодерма (+ мезоглея). Стрекательные клетки (нематоцисты) — в щупальцах. Кишечная полость — пищеварение (внутриполостное и внутриклеточное). Рот = анус. Нервная система диффузная (сеть нейронов, без мозга). Регенерация — восстановление из 1/200 части тела.", "Пшеница (Triticum): злак-однодольное. Озимая: посев осенью → зимовка (яровизация) → уборка июнь-июль. Яровая: посев весной → уборка август. Зерно: крахмал (60–75%) + белок глютен (10–14%) + клетчатка, витамины B. Колос: стержень + колоски → цветки. Значение: основной хлебный злак планеты, комбикорм, крахмал, спирт. Главная культура в РТ."] },
+      { id: 27, t: ["Пищеварение в желудке.", "Тип плоских червей. Печёночный сосальщик и бычий цепень.", "Папоротники, развитие и их роль в природе."], a: ["Желудок: вместимость 1,5–2 л. Слизистая: железистые клетки — HCl + пепсиноген → пепсин (при кислой среде). HCl: убивает микробы, активирует пепсин, pH ≈ 2. Пепсин расщепляет белки → полипептиды. Слизь защищает стенки от самопереваривания. Механическое перемешивание перистальтикой. Пища в желудке 2–4 ч. Пилорический сфинктер → выход в 12-пёрстную кишку.", "Плоские черви (Platyhelminthes): уплощённое тело, двусторонняя симметрия. Бычий цепень (Taenia saginata): до 10 м, в тонком кишечнике человека. Жизненный цикл: яйца с калом → трава → корова → финна в мышцах → человек (с сырым мясом). Профилактика: термическая обработка мяса. Печёночный сосальщик → через улиток и заражённую воду. Симптомы: анемия, истощение.", "Папоротники — высшие споровые. Имеют корень, стебель (корневище), листья (вайи). Споры — в сорусах на нижней стороне вайи. Для оплодотворения нужна вода (гаметофит — заросток). Каменноугольный период: гигантские деревья → каменный уголь (энергия). Современные: орляк, страусник. Роль: регуляция водного баланса, звено пищевых цепей, декоративное."] },
+      { id: 28, t: ["Витамины.", "Амёба обыкновенная, её среда обитания, особенности строения и жизнедеятельности.", "Разнообразие голосеменных растений."], a: ["Витамины — органические вещества, необходимые в малых дозах. Жирорастворимые: A (ретинол — зрение, кожа; морковь), D (кальций, кости; рыбий жир + солнце), E (антиоксидант; растительные масла), K (свёртывание; зелень). Водорастворимые: C (аскорбиновая — иммунитет, цинга при дефиците; цитрусовые), B₁ (бери-бери; злаки), B₁₂ (эритроциты; мясо). Авитаминоз — тяжёлый дефицит.", "Амёба (Amoeba proteus): одноклеточный эукариот. Форма тела непостоянная. Движение — образованием псевдоподий (ложноножек). Питание: фагоцитоз (обтекает добычу → пищеварительная вакуоль). Выделение: сократительная вакуоль — осморегуляция. Дыхание: через мембрану. Размножение: деление. При неблагоприятных условиях — инциста (циста). Обитает в прудах, сырой почве.", "Голосеменные (Gymnospermae): семена голые в шишках (не в плоде). Хвойные: сосна, ель, пихта, кедр, лиственница, можжевельник (арча). Хвоя — листья: уменьшают испарение. Смоляные ходы. Шишки: женские (семенные) + мужские (пыльца). Опыление ветром. В РТ: арча (можжевельник) — ценное медленнорастущее горное дерево, фитонциды, красная древесина. Реликт."] },
+      { id: 29, t: ["Энергетический обмен. Гигиена питания.", "Инфузория-туфелька.", "Распространение бактерий в воде, в почве и в воздухе."], a: ["Обмен веществ = ассимиляция + диссимиляция. Диссимиляция: С₆Н₁₂О₆ + О₂ → CO₂ + H₂O + 38АТФ. Суточный расход: основной обмен (~1700–2000 ккал) + активность. Углеводы (4 ккал/г): быстрая энергия. Жиры (9 ккал/г): долгосрочный запас. Белки (4 ккал/г): строительный материал. Гигиена питания: режим (3–4 раза в день), разнообразие, не переедать, безопасность продуктов.", "Инфузория-туфелька (Paramecium caudatum): одноклеточный эукариот. Форма стабильная (из-за пелликулы). Реснички (≈2500) — движение и питание. Клеточный рот → клеточная глотка → пищеварительные вакуоли. Два ядра: макронуклеус (метаболизм) + микронуклеус (половое размножение — конъюгация). Сократительные вакуоли (2) — удаление воды. В пресных водоёмах.", "Бактерии — повсюду. В воде: больше всего в загрязнённых водоёмах; кипячение уничтожает. В почве: до 1 млрд/г (особенно много в верхних слоях, богатых органикой); важны для круговорота веществ. В воздухе: на частицах пыли и капельках воды; в операционных — стерильность. Меры дезинфекции: хлорирование воды, кипячение, стерилизация, кварцевание."] },
+      { id: 30, t: ["Строение и рост костей.", "Размножение, развитие и происхождение земноводных.", "Устройство увеличительных приборов."], a: ["Кость: снаружи — надкостница (рост в толщину, кровоснабжение). Компактное вещество (Гаверсовы каналы). Губчатое вещество (трабекулы). Красный костный мозг (кроветворение). Состав: органические (оссеин — гибкость) + неорганические (Ca₃(PO₄)₂ — твёрдость) вещества. Рост в длину — за счёт хрящевых эпифизов. Переломы: мозоль → окостенение.", "Земноводные: первые наземные позвоночные. Дышат лёгкими + кожей (кожа влажная, с железами). Сердце 3-камерное (смешанная кровь). Метаморфоз: икра → головастик (жабры, хвост, 2-камерное сердце — как рыба) → лягушка. Зимуют в воде/почве. Произошли от кистепёрых рыб (рипидистии) ~ 350 млн лет назад. Значение: уничтожают насекомых-вредителей.", "Лупа: ручная (5–10×) и штативная (до 25×). Световой микроскоп: объектив (×8, ×40) + окуляр (×7, ×10, ×15). Общее увеличение = объектив × окуляр (например 40 × 10 = 400×). Электронный микроскоп: до ×500000. Порядок работы с микроскопом: осветить зеркалом → поставить препарат → опустить объектив → фокусировать макровинтом → уточнить микровинтом."] },
+      { id: 31, t: ["Строение и рост костей.", "Размножение, развитие и происхождение земноводных.", "Лист и его функция в растениях."], a: ["Кость: надкостница (рост в толщину), компактное вещество (твёрдость), губчатое (лёгкость), красный костный мозг (эритроциты). Рост в длину — эпифизарные хрящи (до 18–25 лет). Регуляция: гормон роста, тироксин, половые гормоны. Переломы срастаются: кровяной сгусток → мягкая мозоль → твёрдая мозоль. При дефиците Ca и D — остеопороз.", "Земноводные: вышли на сушу ~350 млн лет назад. Кожа голая, влажная — кожное дыхание. Лёгкие мешковидные. Сердце 3-камерное. Икра → головастик (жабры, как рыба) → лягушка (лёгкие + кожа). Не могут жить далеко от воды. Отряды: бесхвостые (лягушки, жабы), хвостатые (тритоны, саламандры), безногие. Питаются насекомыми.", "Лист: пластинка + черешок. Кожица + устьица (газообмен, испарение). Мезофилл: палисадный (столбчатый) — фотосинтез; губчатый — газообмен. Жилки: ксилема (вода снизу вверх) + флоэма (органика от листа). Функции: 1) Фотосинтез; 2) Транспирация (испарение → тяга воды); 3) Газообмен (устьица). Форма листьев разнообразна — адаптация к среде."] },
+      { id: 32, t: ["Скелет человека.", "Хозяйственное значение рыб и охрана рыбных богатств.", "Строение семян двудольных и однодольных растений."], a: ["Скелет: осевой (череп — 23 кости, позвоночник — 32–34 позвонка, грудная клетка) + добавочный (пояс верхних конечностей: лопатка + ключица; свободная верхняя: 30 костей; пояс нижних: таз; свободная нижняя: 30 костей). Функции: опора, защита (череп → мозг; рёбра → лёгкие), кроветворение (красный костный мозг), движение.", "Рыбы: важнейший источник белка и Омега-3 жирных кислот. Промысловые в РТ: форель (горные реки), сазан, карп (водохранилища), маринка, усач. Аквакультура (рыбоводство) — Нурекское водохранилище, рыбные хозяйства. Проблемы: браконьерство, загрязнение водоёмов, перелов. Охрана: нерестовые запреты, минимальный размер вылова, искусственное разведение.", "Двудольные семена (фасоль): семенная кожура + зародыш (корешок, стебелёк, почечка, 2 семядоли с запасными веществами) — эндосперм в семядолях. Однодольные семена (пшеница): кожура срослась с перикарпом (зерновка). Зародыш: щиток (1 семядоля), почечка, корешок. Эндосперм — основная запасная ткань. Прорастание: влага + тепло + O₂."] },
+      { id: 33, t: ["Первая помощь при повреждениях скелета.", "Многообразие рыб. Размножение и развитие рыб.", "Фотосинтез."], a: ["При переломе: 1) Обездвижить — шина захватывает два ближайших сустава; 2) Не вправлять; 3) Открытый перелом: стерильная повязка, остановить кровотечение; 4) Холод на место; 5) Транспортировка в больницу. Вывих: направить в скорую, не вправлять самостоятельно. Ушиб: холод, эластичный бинт.", "Рыбы — первые челюстноротые позвоночные. Классы: Хрящевые (акулы, скаты — нет костей) и Костные (большинство, >30000 видов). Экологические группы: пресноводные, морские, проходные (нерестятся в реках — лосось). Размножение: самка откладывает икру, самец поливает молоками (наружное оплодотворение). Нерест: осенью в горных реках (форель). Охрана: нерестовые запреты.", "Фотосинтез: 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂ (свет + хлорофилл). Световая фаза в тилакоидах: H₂O расщепляется → O₂ + 2H⁺ + 2е⁻; образуется АТФ и НАДФН. Тёмная фаза в строме: CO₂ + АТФ + НАДФН → глюкоза (цикл Кальвина). Значение: производит органику и O₂. Связывает CO₂ → регулирует климат. Основа жизни на Земле."] },
+      { id: 34, t: ["Органы пищеварения. Пищеварение в ротовой полости.", "Тип червей. Многообразие паразитических червей и борьба с ними.", "Класс ракообразные. Внутреннее и внешнее строение."], a: ["Пищеварительная система: рот → глотка → пищевод → желудок → тонкий кишечник → толстый кишечник → прямая кишка. Добавочные железы: слюнные, печень (желчь), поджелудочная (ферменты). В ротовой полости: зубы измельчают (резцы, клыки, премоляры, коренные). Слюна: амилаза расщепляет крахмал → мальтоза. Язык формирует пищевой комок.", "Паразитические черви (гельминты): Круглые (нематоды): аскарида (кишечник), острица (толстый кишечник), трихинелла (мышцы). Плоские: бычий цепень, свиной цепень (кишечник), эхинококк (печень). Распространение: через грязные руки, немытые продукты, сырое мясо. Борьба: антигельминтные препараты, мытьё рук, термическая обработка пищи, дегельминтизация скота.", "Ракообразные (Crustacea): хитиновый панцирь, 2 пары усиков, жаберное дыхание, линька. Строение речного рака: голова + грудь = головогрудь (панцирь, 5 пар ходильных ног, клешни, глаза стебельчатые) + брюшко (плеоподы, хвостовой плавник). Пищеварительная система, нервная цепочка. Значение: пища, планктон (дафния, циклоп), биоиндикаторы."] },
+    ];
+
+    // STATE
+    const pDone = new Set(JSON.parse(localStorage.getItem('p9-done') || '[]'));
+    const bDone = new Set(JSON.parse(localStorage.getItem('b9-done') || '[]'));
+    let pFilter = 'all', bFilter = 'all', pSelTicket = 0, bSelTicket = 0;
+    function saveP() { localStorage.setItem('p9-done', JSON.stringify([...pDone])); }
+    function saveB() { localStorage.setItem('b9-done', JSON.stringify([...bDone])); }
+
+    // THEME
+    function toggleTheme() {
+      const h = document.documentElement;
+      const d = h.getAttribute('data-theme') === 'dark';
+      h.setAttribute('data-theme', d ? 'light' : 'dark');
+      document.getElementById('themeIcon').innerHTML = d
+        ? '<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>'
+        : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+    }
+
+    // TABS
+    function switchTab(t, btn) {
+      document.querySelectorAll('.subj-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.getElementById('sec-' + t).classList.add('active');
+    }
+
+    // FILTER
+    function setFilter(s, btn, val) {
+      btn.closest('.filter-row').querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      if (s === 'p') { pFilter = val; pSelTicket = 0; } else { bFilter = val; bSelTicket = 0; }
+      updateTSel(s);
+      renderList(s);
+    }
+
+    // TICKET SELECTOR
+    function buildTSel(s) {
+      const arr = s === 'p' ? PHY : BIO;
+      const el = document.getElementById(s + '-tsel');
+      el.innerHTML = '';
+      arr.forEach(t => {
+        const b = document.createElement('button');
+        b.className = 't-btn ' + s + 'c';
+        b.textContent = t.id;
+        b.dataset.id = t.id;
+        const done = s === 'p' ? pDone : bDone;
+        if (done.has(t.id)) b.classList.add('done-mark');
+        b.onclick = () => selectTicket(s, t.id, b);
+        el.appendChild(b);
+      });
+    }
+
+    function updateTSel(s) {
+      const arr = s === 'p' ? PHY : BIO;
+      const done = s === 'p' ? pDone : bDone;
+      document.getElementById(s + '-tsel').querySelectorAll('.t-btn').forEach(b => {
+        const id = +b.dataset.id;
+        b.classList.remove('selected');
+        b.classList.toggle('done-mark', done.has(id));
+        if ((s === 'p' ? pSelTicket : bSelTicket) === id) b.classList.add('selected');
+      });
+    }
+
+    function selectTicket(s, id, btn) {
+      const cur = s === 'p' ? pSelTicket : bSelTicket;
+      if (s === 'p') pSelTicket = (cur === id ? 0 : id);
+      else bSelTicket = (cur === id ? 0 : id);
+      document.getElementById(s + '-tsel').querySelectorAll('.t-btn').forEach(b => b.classList.remove('selected'));
+      if ((s === 'p' ? pSelTicket : bSelTicket) !== 0) btn.classList.add('selected');
+      renderList(s);
+    }
+
+    // RENDER
+    function renderList(s) {
+      const arr = s === 'p' ? PHY : BIO;
+      const done = s === 'p' ? pDone : bDone;
+      const filter = s === 'p' ? pFilter : bFilter;
+      const sel = s === 'p' ? pSelTicket : bSelTicket;
+      const q = document.getElementById(s + '-search').value.toLowerCase();
+      const list = document.getElementById(s + '-list');
+      let vis = 0;
+      list.querySelectorAll('.card').forEach(c => {
+        const id = +c.dataset.id;
+        const t = arr.find(x => x.id === id);
+        const text = (t.t.join(' ') + ' ' + t.a.join(' ')).toLowerCase();
+        const mSearch = !q || (text.includes(q) || ('билет ' + id).includes(q));
+        const mFilter = filter === 'all' || (filter === 'done' && done.has(id)) || (filter === 'todo' && !done.has(id));
+        const mSel = sel === 0 || sel === id;
+        if (mSearch && mFilter && mSel) { c.classList.remove('hidden'); vis++; }
+        else c.classList.add('hidden');
+      });
+      document.getElementById(s + '-empty').style.display = vis === 0 ? 'block' : 'none';
+      updateStats(s);
+    }
+
+    function buildList(s) {
+      const arr = s === 'p' ? PHY : BIO;
+      const done = s === 'p' ? pDone : bDone;
+      const cls = s === 'p' ? 'phy' : 'bio';
+      const sc = s === 'p' ? 'pc' : 'bc';
+      const list = document.getElementById(s + '-list');
+      const empty = document.getElementById(s + '-empty');
+      arr.forEach((t, i) => {
+        const c = document.createElement('div');
+        c.className = `card ${cls}${done.has(t.id) ? ' done' : ''}`;
+        c.dataset.id = t.id;
+        c.innerHTML = `
+      <div class="card-head">
+        <div class="card-stripe"></div>
+        <div class="card-id-wrap">
+          <div class="card-num">Билет №${t.id}</div>
+          <div class="card-preview">${t.t[0]}</div>
+        </div>
+        <div class="card-check" onclick="toggleDone(event,'${s}',${t.id})">
+          <svg width="12" height="12" fill="none" stroke="var(--bio)" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <svg class="card-chevron" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body">
+        ${t.t.map((q, i) => `
+          <div class="qa-block">
+            <div class="qa-head">
+              <div class="qa-badge badge${i + 1} ${sc}">${i + 1}</div>
+              <div class="qa-q">${q}</div>
+            </div>
+            <div class="qa-ans">${t.a[i]}</div>
+          </div>`).join('')}
+        <button class="done-btn${done.has(t.id) ? ' on' : ''}" onclick="toggleDone(event,'${s}',${t.id})">${done.has(t.id) ? '✓ Изучено' : 'Отметить как изученное'}</button>
+      </div>`;
+        c.querySelector('.card-head').addEventListener('click', e => {
+          if (e.target.closest('.card-check')) return;
+          c.classList.toggle('expanded');
+        });
+        list.insertBefore(c, empty);
+      });
+    }
+
+    function toggleDone(e, s, id) {
+      e.stopPropagation();
+      const done = s === 'p' ? pDone : bDone;
+      if (done.has(id)) done.delete(id); else done.add(id);
+      if (s === 'p') saveP(); else saveB();
+      const c = document.querySelector(`#${s}-list .card[data-id="${id}"]`);
+      if (c) {
+        c.classList.toggle('done', done.has(id));
+        const btn = c.querySelector('.done-btn');
+        if (btn) { btn.textContent = done.has(id) ? '✓ Изучено' : 'Отметить как изученное'; btn.classList.toggle('on', done.has(id)); }
+      }
+      updateStats(s);
+      updateTSel(s);
+    }
+
+    function updateStats(s) {
+      const arr = s === 'p' ? PHY : BIO;
+      const done = s === 'p' ? pDone : bDone;
+      const total = arr.length, d = done.size, left = total - d;
+      const pct = Math.round(d / total * 100);
+      document.getElementById(s + '-done').textContent = d;
+      document.getElementById(s + '-left').textContent = left;
+      document.getElementById(s + '-pct').textContent = pct + '%';
+      document.getElementById(s + '-bar').style.width = pct + '%';
+    }
+
+    // COUNTDOWN
+    function cdUnit(val, lbl) {
+      return `<div class="cd-unit"><div class="cd-val">${String(val).padStart(2, '0')}</div><div class="cd-lbl">${lbl}</div></div>`;
+    }
+    function updateCd() {
+      const now = new Date();
+      [[new Date('2026-06-11T12:00:00'), 'cd-bio'], [new Date('2026-06-13T12:00:00'), 'cd-phy']].forEach(([target, id]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const diff = target - now;
+        if (diff <= 0) { el.innerHTML = '<div class="cd-unit"><div class="cd-val" style="color:var(--bio)">УЖЕ!</div></div>'; return; }
+        const d = Math.floor(diff / 864e5), h = Math.floor(diff % 864e5 / 36e5), m = Math.floor(diff % 36e5 / 6e4), sec = Math.floor(diff % 6e4 / 1e3);
+        el.innerHTML = cdUnit(d, 'дней') + cdUnit(h, 'часов') + cdUnit(m, 'минут') + cdUnit(sec, 'сек');
+      });
+    }
+
+    // ── SCHEDULE DATA ──
+    const EXAMS = [
+      { id: 'ada', icon: '📖', title: 'Адабиёт', type: 'Эссе', teacher: 'Локтионова Нина', time: '08:00', date: '2026-06-03T08:00:00', color: '#fb7185', colorBg: 'rgba(251,113,133,.12)', colorBorder: 'rgba(251,113,133,.3)', badge: 'АДБ' },
+      { id: 'taj', icon: '🇹🇯', title: 'Забони давлатӣ', type: 'Диктант', teacher: 'Бобоева Умеда', time: '09:30', date: '2026-06-05T09:30:00', color: '#a78bfa', colorBg: 'rgba(167,139,250,.12)', colorBorder: 'rgba(167,139,250,.3)', badge: 'З.ДАВ' },
+      { id: 'alg', icon: '📐', title: 'Алгебра', type: 'Хаттӣ', teacher: 'Мадатзода М.', time: '12:00', date: '2026-06-09T12:00:00', color: 'var(--amb)', colorBg: 'var(--amb-d)', colorBorder: 'var(--amb-b)', badge: 'АЛГ' },
+      { id: 'bio', icon: '🌿', title: 'Биология', type: 'Шифохӣ (Устно)', teacher: 'Бурхонова Б.', time: '12:00', date: '2026-06-11T12:00:00', color: 'var(--bio)', colorBg: 'var(--bio-d)', colorBorder: 'var(--bio-b)', badge: 'БИО' },
+      { id: 'phy', icon: '⚛', title: 'Физика', type: 'Шифохӣ (Устно)', teacher: 'Амиралиев С.', time: '12:00', date: '2026-06-13T12:00:00', color: 'var(--phy)', colorBg: 'var(--phy-d)', colorBorder: 'var(--phy-b)', badge: 'ФИЗ' },
+    ];
+
+    function buildSchedule() {
+      // Build big countdown cards
+      const wrap = document.getElementById('sch-cd-wrap');
+      EXAMS.forEach((ex, i) => {
+        const card = document.createElement('div');
+        card.className = 'sch-cd-card ' + ex.id;
+        card.style.cssText = `--ex-color:${ex.color};`;
+        card.innerHTML = `
+      <div class="sch-cd-top">
+        <div class="sch-cd-icon">${ex.icon}</div>
+        <div class="sch-cd-info">
+          <div class="sch-cd-title">${ex.title}</div>
+          <div class="sch-cd-meta">${ex.type} · ${ex.teacher}</div>
+        </div>
+        <div class="sch-cd-badge" style="background:${ex.colorBg};color:${ex.color};border:1px solid ${ex.colorBorder}">${ex.badge}</div>
+      </div>
+      <div class="sch-cd-meta" style="margin-bottom:10px">${formatExamDate(ex.date)} · ${ex.time}</div>
+      <div class="sch-cd-timer-row" id="scd-${ex.id}"></div>
+      <div class="sch-cd-status" id="scd-status-${ex.id}"></div>`;
+        wrap.appendChild(card);
+      });
+
+      // Build list card
+      const list = document.getElementById('sch-list-card');
+      EXAMS.forEach((ex, i) => {
+        const item = document.createElement('div');
+        item.className = 'sch-item';
+        item.innerHTML = `
+      <div class="sch-num">${i + 1}</div>
+      <div class="sch-badge" style="background:${ex.colorBg};color:${ex.color};border:1px solid ${ex.colorBorder}">${ex.badge}</div>
+      <div class="sch-info"><div class="sch-subj">${ex.icon} ${ex.title}</div><div class="sch-type">${ex.type} · ${ex.teacher}</div></div>
+      <div class="sch-right"><div class="sch-time">${ex.time}</div><div class="sch-date">${formatExamDate(ex.date)}</div></div>`;
+        list.appendChild(item);
+      });
+    }
+
+    function formatExamDate(dateStr) {
+      const d = new Date(dateStr);
+      const months = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+      const days = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
+      return `${days[d.getDay()]}, ${d.getDate()} ${months[d.getMonth()]}`;
+    }
+
+    function updateScheduleCountdowns() {
+      const now = new Date();
+      EXAMS.forEach(ex => {
+        const el = document.getElementById('scd-' + ex.id);
+        const elStatus = document.getElementById('scd-status-' + ex.id);
+        if (!el || !elStatus) return;
+        const target = new Date(ex.date);
+        const diff = target - now;
+        if (diff <= 0) {
+          el.innerHTML = `<div class="sch-cd-unit" style="flex:1"><div class="sch-cd-val" style="color:var(--bio);font-size:1.2rem">✓ ПРОШЁЛ</div></div>`;
+          elStatus.className = 'sch-cd-status status-past';
+          elStatus.textContent = 'Экзамен уже состоялся';
+          return;
+        }
+        const totalMins = Math.floor(diff / 6e4);
+        const d = Math.floor(diff / 864e5);
+        const h = Math.floor(diff % 864e5 / 36e5);
+        const m = Math.floor(diff % 36e5 / 6e4);
+        const sec = Math.floor(diff % 6e4 / 1e3);
+        el.innerHTML =
+          `<div class="sch-cd-unit"><div class="sch-cd-val">${String(d).padStart(2, '0')}</div><div class="sch-cd-lbl">дней</div></div>` +
+          `<div class="sch-cd-unit"><div class="sch-cd-val">${String(h).padStart(2, '0')}</div><div class="sch-cd-lbl">часов</div></div>` +
+          `<div class="sch-cd-unit"><div class="sch-cd-val">${String(m).padStart(2, '0')}</div><div class="sch-cd-lbl">минут</div></div>` +
+          `<div class="sch-cd-unit"><div class="sch-cd-val">${String(sec).padStart(2, '0')}</div><div class="sch-cd-lbl">секунд</div></div>`;
+        if (totalMins <= 60) {
+          elStatus.className = 'sch-cd-status status-today';
+          elStatus.textContent = '🔥 Экзамен скоро начинается!';
+        } else if (d === 0) {
+          elStatus.className = 'sch-cd-status status-today';
+          elStatus.textContent = 'Сегодня экзамен!';
+        } else if (d <= 3) {
+          elStatus.className = 'sch-cd-status status-soon';
+          elStatus.textContent = `⚡ Осталось ${d} дн. ${h} ч. — готовься!`;
+        } else {
+          elStatus.className = 'sch-cd-status status-upcoming';
+          elStatus.textContent = `Осталось ${d} дней`;
+        }
+      });
+    }
+
+    // ── PRINT SYSTEM ──
+    let printSubj = 'p';
+    let printSelected = new Set();
+
+    function openPrintModal() { openPrintModalFor('p'); }
+    function openPrintModalFor(s) {
+      printSubj = s;
+      printSelected = new Set();
+      document.getElementById('printModal').classList.add('open');
+      const phpBtn = document.getElementById('pr-phy');
+      const bioBtn = document.getElementById('pr-bio');
+      document.querySelectorAll('.print-subj-btn').forEach(b => b.classList.remove('active', 'pc', 'bc'));
+      if (s === 'p') { phpBtn.classList.add('active', 'pc'); }
+      else { bioBtn.classList.add('active', 'bc'); }
+      document.getElementById('pr-go-btn').className = 'print-do-btn print-go' + (s === 'b' ? ' bc' : '');
+      document.getElementById('pr-sel-all').style.color = s === 'b' ? 'var(--bio)' : 'var(--phy)';
+      buildPrintTickets();
+      updatePrintBtn();
+    }
+    function closePrintModal() {
+      document.getElementById('printModal').classList.remove('open');
+    }
+    function setPrintSubj(s, btn) {
+      printSubj = s;
+      printSelected = new Set();
+      document.querySelectorAll('.print-subj-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const goBtn = document.getElementById('pr-go-btn');
+      goBtn.className = 'print-do-btn print-go' + (s === 'b' ? ' bc' : '');
+      const selAll = document.getElementById('pr-sel-all');
+      selAll.style.color = s === 'b' ? 'var(--bio)' : 'var(--phy)';
+      buildPrintTickets();
+      updatePrintBtn();
+    }
+    function buildPrintTickets() {
+      const arr = printSubj === 'p' ? PHY : BIO;
+      const sc = printSubj === 'p' ? 'pc' : 'bc';
+      const grid = document.getElementById('pr-tickets');
+      grid.innerHTML = '';
+      arr.forEach(t => {
+        const b = document.createElement('button');
+        b.className = 'pt-btn' + (printSelected.has(t.id) ? ' sel ' + sc : '');
+        b.textContent = t.id;
+        b.onclick = () => {
+          if (printSelected.has(t.id)) printSelected.delete(t.id);
+          else printSelected.add(t.id);
+          b.className = 'pt-btn' + (printSelected.has(t.id) ? ' sel ' + sc : '');
+          updatePrintBtn();
+        };
+        grid.appendChild(b);
+      });
+    }
+    function printSelectAll() {
+      const arr = printSubj === 'p' ? PHY : BIO;
+      const sc = printSubj === 'p' ? 'pc' : 'bc';
+      const allSelected = printSelected.size === arr.length;
+      if (allSelected) { printSelected = new Set(); }
+      else { arr.forEach(t => printSelected.add(t.id)); }
+      buildPrintTickets();
+      updatePrintBtn();
+    }
+    function updatePrintBtn() {
+      const btn = document.getElementById('pr-go-btn');
+      btn.textContent = printSelected.size > 0 ? `Печатать (${printSelected.size} бил.)` : 'Печатать';
+      btn.disabled = printSelected.size === 0;
+      btn.style.opacity = printSelected.size === 0 ? '0.4' : '1';
+    }
+    function doPrint() {
+      const arr = printSubj === 'p' ? PHY : BIO;
+      const subjectName = printSubj === 'p' ? 'Физика' : 'Биология';
+      const tickets = arr.filter(t => printSelected.has(t.id));
+      const area = document.getElementById('print-area');
+      area.style.display = 'block';
+      area.innerHTML = tickets.map(t => `
+    <div class="p-ticket">
+      <div class="p-ticket-head">${subjectName} — Билет №${t.id}</div>
+      ${t.t.map((q, i) => `
+        <div class="p-q"><span class="p-q-num">${i + 1}</span>${q}</div>
+        <div class="p-a">${t.a[i]}</div>
+      `).join('')}
+    </div>`).join('');
+      setTimeout(() => {
+        window.print();
+        setTimeout(() => { area.style.display = 'none'; area.innerHTML = ''; }, 500);
+      }, 100);
+      closePrintModal();
+    }
+
+    function doPrint() {
+      const arr = printSubj === 'p' ? PHY : (printSubj === 'b' ? BIO : LIT);
+      const subjectName = printSubj === 'p' ? 'Физика' : (printSubj === 'b' ? 'Биология' : 'Литература');
+      const tickets = arr.filter(t => printSelected.has(t.id));
+      const html = `<!DOCTYPE html><html><head><meta charset="UTF-8">
+  <title>Печать — ${subjectName}</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:Arial,sans-serif;color:#000;background:#fff;padding:15mm;}
+    .p-ticket{border:2px solid #333;border-radius:6px;padding:14px 16px;margin-bottom:18px;page-break-inside:avoid;}
+    .p-ticket-head{font-size:15pt;font-weight:700;margin-bottom:8px;border-bottom:2px solid #333;padding-bottom:6px;}
+    .p-q{font-size:11pt;font-weight:600;margin:8px 0 3px;}
+    .p-q-num{display:inline-block;width:20px;height:20px;border-radius:50%;background:#333;color:#fff;text-align:center;line-height:20px;font-size:9pt;margin-right:5px;vertical-align:middle;}
+    .p-a{font-size:10pt;color:#222;line-height:1.65;margin-left:26px;margin-bottom:6px;}
+  </style></head><body>
+  ${tickets.map(t => `
+    <div class="p-ticket">
+      <div class="p-ticket-head">${subjectName} — Билет №${t.id}</div>
+      ${t.t.map((q, i) => `
+        <div class="p-q"><span class="p-q-num">${i + 1}</span>${q}</div>
+        <div class="p-a">${t.a[i]}</div>
+      `).join('')}
+    </div>`).join('')}
+  </body></html>`;
+      const w = window.open('', '_blank', 'width=794,height=1123');
+      w.document.write(html);
+      w.document.close();
+      w.focus();
+      setTimeout(() => { w.print(); }, 400);
+      closePrintModal();
+    }
+
+    function doPrintEssay(id) {
+      const essay = LIT.find(e => e.id === id);
+      if (!essay) return;
+      const planHtml = essay.plan.map((p, i) => `<div class="plan-item"><b>${i + 1}.</b> ${p}</div>`).join('');
+      const bodyHtml = essay.sections.map(s => `
+    <div class="para-title">${s.title}</div>
+    ${s.text.map(p => `<p>${p}</p>`).join('')}
+  `).join('');
+      const html = `<!DOCTYPE html><html><head><meta charset="UTF-8">
+  <title>${essay.title}</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:"Times New Roman",serif;color:#000;background:#fff;padding:20mm 25mm;}
+    h1{font-size:16pt;text-align:center;margin-bottom:6px;}
+    .subtitle{font-size:11pt;text-align:center;color:#555;margin-bottom:16px;font-style:italic;}
+    .plan-box{background:#f5f5f5;border:1px solid #ccc;padding:10px 14px;margin-bottom:16px;border-radius:4px;}
+    .plan-title{font-size:10pt;font-weight:700;text-transform:uppercase;margin-bottom:8px;}
+    .plan-item{font-size:10pt;margin-bottom:4px;line-height:1.5;}
+    hr{border:1px solid #333;margin:14px 0;}
+    .para-title{font-size:12pt;font-weight:700;margin:14px 0 6px;}
+    p{font-size:12pt;line-height:1.8;text-indent:1.5em;margin-bottom:8px;}
+  </style></head><body>
+  <h1>${essay.title}</h1>
+  <div class="subtitle">${essay.subtitle || ''}</div>
+  <div class="plan-box">
+    <div class="plan-title">План сочинения</div>
+    ${planHtml}
+  </div>
+  <hr>
+  ${bodyHtml}
+  </body></html>`;
+      const w = window.open('', '_blank', 'width=794,height=1123');
+      w.document.write(html);
+      w.document.close();
+      w.focus();
+      setTimeout(() => { w.print(); }, 400);
+    }
+
+    // ── LITERATURE DATA ──
+    const LIT = [
+      {
+        id: 1,
+        title: 'Эпизод рассказа М.А. Шолохова «Судьба человека», который произвёл на меня самое сильное впечатление',
+        subtitle: 'По рассказу М.А. Шолохова «Судьба человека» (1957)',
+        plan: [
+          'Вступление. Краткое знакомство с рассказом и его значением.',
+          'Главный герой — Андрей Соколов. Кто он, какова его судьба?',
+          'Самый сильный эпизод — встреча с Мюллером (сцена допроса в плену).',
+          'Почему именно этот эпизод произвёл самое сильное впечатление?',
+          'Вывод. Урок, который даёт этот эпизод читателю.'
+        ],
+        sections: [
+          { title: 'Вступление', text: ['Рассказ Михаила Александровича Шолохова «Судьба человека», написанный в 1957 году, — одно из самых пронзительных произведений о Великой Отечественной войне. Это история простого русского солдата Андрея Соколова, который потерял на войне всё: дом, семью, друзей. Однако, несмотря на все испытания, он не сломился.'] },
+          { title: 'Главный герой и его судьба', text: ['Андрей Соколов — обычный человек: шофёр, семьянин, труженик. Война забрала у него жену Ирину и двух дочерей, погибших во время бомбёжки. Сын Анатолий, успевший стать командиром батареи, был убит в самый день победы — 9 мая 1945 года. Казалось бы, жизнь потеряла всякий смысл. Но Шолохов показывает, как человек способен выстоять вопреки всему.'] },
+          { title: 'Самый сильный эпизод — допрос у Мюллера', text: ['Наиболее сильное впечатление на меня произвела сцена, когда Соколова приводят к коменданту лагеря — оберштурмбаннфюреру Мюллеру. Тот предлагает Андрею выпить «за победу немецкого оружия». Соколов отказывается: он говорит, что будет пить только за свою гибель, как за избавление от мук. Мюллер три раза предлагает ему выпить, обещая расстрел. Андрей выпивает, не закусывая, сохраняя при этом полное достоинство: «Я после первого стакана не закусываю». Поражённый его стойкостью, Мюллер сохраняет ему жизнь и дарит хлеб с салом.', 'Этот эпизод показывает, как духовная сила может победить физическую власть. Советский солдат в плену, измождённый, обречённый на смерть, оказался нравственно сильнее своего палача.'] },
+          { title: 'Почему этот эпизод самый важный', text: ['Он раскрывает главную идею рассказа: война может отнять всё материальное, но не способна сломить человеческое достоинство. Соколов не просит пощады, не унижается — он остаётся собой. Именно в этом эпизоде, по моему мнению, сосредоточена вся «судьба человека» — испытание, через которое проходит русский характер.'] },
+          { title: 'Вывод', text: ['Рассказ Шолохова учит нас тому, что настоящее мужество — это не отсутствие страха, а способность не терять человеческое достоинство даже в самых страшных обстоятельствах. Андрей Соколов стал для меня символом несломленного духа.'] }
+        ]
+      },
+      {
+        id: 2,
+        title: 'Когда любовь матери способна погубить',
+        subtitle: 'По произведениям русской литературы (Горький «Мать», Тургенев «Муму» и др.)',
+        plan: [
+          'Вступление. Что такое материнская любовь — её две стороны.',
+          'Слепая, всепоглощающая любовь как угроза развитию ребёнка.',
+          'Пример из литературы: Ниловна в романе Горького «Мать».',
+          'Пример: Кабаниха в «Грозе» Островского — любовь как контроль.',
+          'Вывод. Граница между любовью и тиранией.'
+        ],
+        sections: [
+          { title: 'Вступление', text: ['Материнская любовь — одно из самых светлых чувств на свете. Но литература не раз задавала вопрос: может ли любовь, пусть даже искренняя, причинять вред? Может ли она погубить того, кого любят? Ответ, как ни парадоксально, — да. Тогда, когда любовь становится слепой, собственнической или превращается в стремление подчинить.'] },
+          { title: 'Два лика материнской любви в литературе', text: ['В романе Максима Горького «Мать» Пелагея Ниловна поначалу — забитая женщина, которая боится за своего сына Павла, пытается удержать его от революционной деятельности. Её любовь — тревожная, удерживающая. Но постепенно она сама вырастает, принимает идеи сына и становится его единомышленником. Горький показывает: любовь, которая уважает выбор ребёнка, способна преображать.', 'Совершенно иначе выглядит образ Кабанихи в драме Александра Островского «Гроза». Марфа Кабанова тоже любит своего сына Тихона — по-своему, по-матерински. Но её любовь — это диктат. Она уничтожает в нём самостоятельность, держит под неусыпным контролем. Именно тиранический характер этой любви косвенно приводит к гибели Катерины и нравственному слому Тихона.'] },
+          { title: 'Когда любовь становится губительной', text: ['Писатели русской классики показывают, что любовь губит, когда перестаёт видеть в любимом отдельную личность. Мать, которая хочет прожить жизнь за ребёнка, лишает его возможности стать собой. Так рождается несамостоятельный, несчастный человек — даже если материальных благ ему обеспечено в избытке.'] },
+          { title: 'Вывод', text: ['Настоящая любовь матери — это умение отпустить. Литература снова и снова напоминает нам: любовь, которая давит, контролирует и не даёт дышать, — уже не любовь, а её искажение. Истинная материнская любовь воспитывает силу, а не зависимость.'] }
+        ]
+      },
+      {
+        id: 3,
+        title: '«Ни на кого не похожие» герои А.П. Платонова',
+        subtitle: 'По рассказам и повестям А.П. Платонова',
+        plan: [
+          'Вступление. Особенность героев Платонова в русской литературе.',
+          'Кто такие «странные» люди Платонова — их черты.',
+          'Примеры: Юшка из рассказа «Юшка», герои «Котлована».',
+          'Почему их странность — это на самом деле духовное богатство.',
+          'Вывод. Что хотел сказать Платонов своими героями.'
+        ],
+        sections: [
+          { title: 'Вступление', text: ['Андрей Платонов — один из самых необычных писателей советской эпохи. Его герои с первого взгляда кажутся чудаками: они говорят не так, как другие, думают иначе, их поступки непонятны окружающим. Но именно в этой «непохожести» скрыта главная мысль автора о ценности человеческой души.'] },
+          { title: 'Герои Платонова и их особенность', text: ['Юшка — герой одноимённого рассказа — живёт в постоянной бедности, терпит насмешки и побои от жителей деревни. Его странность в том, что он не отвечает на злобу злобой. Он говорит обидчикам: «Ты меня любишь или забыл любить?» Юшка убеждён, что раз его создал мир — значит, он нужен. Всё своё небольшое жалованье он откладывает на обучение девочки-сироты. Узнав об этом после его смерти, жители деревни испытывают потрясение.', 'Герои «Котлована» — строители, роющие яму под фундамент будущего «общепролетарского дома». Они тоже «странные»: они задают вопросы о смысле жизни, испытывают сострадание к умирающей девочке Насте, теряют цель и не понимают, зачем живут, когда она умирает.'] },
+          { title: 'Странность как духовное богатство', text: ['Платонов показывает: то, что кажется «ненормальным» в жестоком практичном мире, — на самом деле признак живой души. Его герои неудобны для системы именно потому, что не могут перестать чувствовать, думать и любить. В этом — их величие.'] },
+          { title: 'Вывод', text: ['Герои Платонова — ни на кого не похожие именно потому, что они полностью человечны. Писатель задаёт нам вопрос: не потеряли ли мы эту «странность» — способность к состраданию — в погоне за прогрессом и пользой? Его ответ пронизывает всё его творчество: без этой «странности» человек перестаёт быть человеком.'] }
+        ]
+      },
+      {
+        id: 4,
+        title: 'Всякая поэзия есть выражение душевного состояния',
+        subtitle: 'Эссе о природе лирики',
+        plan: [
+          'Вступление. Что такое поэзия и почему она особенная.',
+          'Лирика как прямое выражение чувства — примеры из Пушкина, Лермонтова.',
+          'Поэзия как способ передать невыразимое.',
+          'Связь лирического героя с автором.',
+          'Вывод. Почему стихи нужны человеку.'
+        ],
+        sections: [
+          { title: 'Вступление', text: ['«Всякая поэзия есть выражение душевного состояния» — эта мысль кажется простой, но в ней заключена глубокая истина. Поэзия — это не просто рифмованные строки. Это момент, когда человеческое переживание находит слова, когда внутренний мир прорывается наружу и становится понятен другому.'] },
+          { title: 'Лирика как голос души', text: ['Читая стихотворение Пушкина «Я помню чудное мгновенье», мы словно присутствуем при реальном переживании. Поэт не описывает ситуацию со стороны — он живёт внутри неё. Каждая строфа — это вспышка чувства: восхищение, разлука, тоска, возрождение. Именно поэтому стихи не стареют: душевные состояния, которые они выражают, — вечны.', 'Лермонтов в стихотворении «Выхожу один я на дорогу» передаёт состояние глубокого одиночества и одновременно — удивительного покоя перед лицом вечности. В этих строках нет сюжета, но есть целая вселенная чувств.'] },
+          { title: 'Поэзия и невыразимое', text: ['Особенность поэзии в том, что она способна говорить о том, для чего нет обычных слов. Когда нам грустно без причины, когда мы влюблены, когда восхищены закатом — проза кажется слишком грубой. Поэзия, с её ритмом, паузами и звуком, передаёт оттенки, которые прозе недоступны.'] },
+          { title: 'Вывод', text: ['Поэзия нужна человеку именно потому, что наша душа не молчит. Каждый из нас переживает состояния, которые просятся в слова. Великие поэты сделали это за нас — и именно поэтому мы узнаём себя в их строках спустя столетия.'] }
+        ]
+      },
+      {
+        id: 5,
+        title: 'Это произведение мне понравилось, потому что...',
+        subtitle: 'Свободное эссе (пример по повести Н.В. Гоголя «Шинель»)',
+        plan: [
+          'Вступление. Первое впечатление от произведения.',
+          'Краткое содержание и главный герой — Акакий Акакиевич.',
+          'Что именно понравилось: идея, образы, язык.',
+          'Личный отклик: что я пережил(а), читая.',
+          'Вывод. Что это произведение значит для меня.'
+        ],
+        sections: [
+          { title: 'Вступление', text: ['Среди многих произведений, прочитанных мною в этом году, повесть Николая Васильевича Гоголя «Шинель» произвела на меня особенное впечатление. Поначалу она кажется простой историей о чиновнике и его пальто. Но чем дальше читаешь, тем глубже понимаешь: это история о человеческом достоинстве, о равнодушии общества и о том, что маленький человек — это не маленькая личность.'] },
+          { title: 'Главный герой', text: ['Акакий Акакиевич Башмачкин — переписчик бумаг в петербургском департаменте. Его жизнь скромна и однообразна: он беден, его не замечают, над ним смеются. Единственная радость — шинель, которую он с трудом копит и шьёт. Когда её крадут, он умирает — не просто от холода, но от равнодушия окружающих.'] },
+          { title: 'Что именно понравилось', text: ['Мне понравилась глубина этого произведения. Гоголь говорит нам: «Я есть ваш брат». Знаменитая фраза Акакия Акакиевича: «Зачем вы меня обижаете?» — звучит как обращение ко всем, кто когда-либо чувствовал себя невидимым. Автор не жалеет своего героя — он его уважает. И этот взгляд заставляет нас задуматься о собственном отношении к «маленьким людям» вокруг нас.'] },
+          { title: 'Вывод', text: ['«Шинель» понравилась мне тем, что она изменила мой взгляд на обычных, «незаметных» людей. После неё я стал(а) внимательнее относиться к тем, кого привык(ла) не замечать. Наверное, в этом и есть главная сила настоящей литературы — она учит нас видеть.'] }
+        ]
+      },
+      {
+        id: 6,
+        title: 'Есть ли будущее у Андрея Соколова и Ванюши? (рассказ М.А. Шолохова «Судьба человека»)',
+        subtitle: 'По рассказу М.А. Шолохова «Судьба человека» (1957)',
+        plan: [
+          'Вступление. Конец рассказа: Соколов усыновляет Ванюшу.',
+          'Состояние Соколова к финалу — что он потерял и что обрёл.',
+          'Ванюша как символ новой жизни.',
+          'Почему у них есть будущее — аргументы.',
+          'Вывод. Идея возрождения в рассказе Шолохова.'
+        ],
+        sections: [
+          { title: 'Вступление', text: ['В финале рассказа Михаила Шолохова «Судьба человека» мы видим двух людей — пожилого мужчину, потерявшего всё, и маленького мальчика-сироту. Андрей Соколов называет Ванюшу своим сыном, и мальчик верит ему. Это один из самых трогательных моментов в русской литературе. Но возникает вопрос: есть ли у этих двух людей, изломанных войной, будущее?'] },
+          { title: 'Что пережил Соколов', text: ['Война отняла у Андрея Соколова семью, дом, здоровье. Он потерял жену и двух дочерей при бомбёжке. Его сын Анатолий погиб 9 мая 1945 года — в день победы. Казалось бы, человек должен был сломиться окончательно. Он и сам признаётся: «Ночью проснёшься — подушка мокрая от слёз».'] },
+          { title: 'Ванюша как символ надежды', text: ['Но встреча с Ванюшей — таким же одиноким, как он сам, — пробуждает в Соколове желание жить. Мальчик, которому некуда идти и не к кому прийти, нашёл в нём отца. Соколов нашёл в нём сына. Они нужны друг другу — и это взаимная необходимость, которая сильнее горя.'] },
+          { title: 'Почему у них есть будущее', text: ['Шолохов не даёт прямого ответа, но сам образ ребёнка в русской литературе — это всегда образ будущего. Пока есть Ванюша, пока Соколов ответственен за него, он будет жить. Любовь к ребёнку — это самая мощная сила, способная удержать человека от отчаяния. Автор верит в это, и эта вера передаётся читателю.'] },
+          { title: 'Вывод', text: ['Будущее у Соколова и Ванюши есть — именно потому, что они нашли друг друга. Шолохов говорит нам: жизнь продолжается, пока есть кого любить. Рассказ заканчивается не на ноте горя, а на ноте надежды. И это, наверное, главное послание писателя: даже через величайшие потери человек способен возродиться — через заботу и любовь.'] }
+        ]
+      },
+      {
+        id: 7,
+        title: 'Герой, который заставил меня задуматься',
+        subtitle: 'Свободное эссе (пример по роману А.С. Пушкина «Капитанская дочка»)',
+        plan: [
+          'Вступление. Кто этот герой и из какого произведения.',
+          'Описание характера героя: его поступки и взгляды.',
+          'Ключевой момент: что именно заставило задуматься.',
+          'Что я понял(а) благодаря этому герою.',
+          'Вывод. Почему этот герой остался в памяти.'
+        ],
+        sections: [
+          { title: 'Вступление', text: ['Среди многих героев, с которыми я познакомился(лась) на уроках литературы, больше всего заставил меня задуматься Пётр Гринёв — главный герой романа Александра Сергеевича Пушкина «Капитанская дочка». На первый взгляд это просто молодой офицер, волею судьбы оказавшийся в центре исторических событий. Но чем внимательнее читаешь, тем яснее видишь: это история о том, как формируется характер.'] },
+          { title: 'Характер Гринёва', text: ['Пётр Гринёв вырастает из беспечного барчука в человека чести. Когда он встречается с Пугачёвым — сначала в степи, потом в осаждённой крепости — он не лжёт и не предаёт. Даже под угрозой смерти он отказывается присягнуть самозванцу. Пугачёв, сам человек сложный и противоречивый, уважает эту прямолинейность.'] },
+          { title: 'Что заставило задуматься', text: ['Меня поразил момент, когда Гринёв решает вернуться к Маше, зная, что это опасно. Он мог бы остаться в безопасности — но не остался. Он выбирает долг и любовь вместо личной безопасности. Это простой поступок, но именно в таких простых поступках и проявляется настоящий характер.'] },
+          { title: 'Вывод', text: ['Гринёв остался в моей памяти потому, что он не героический полководец и не гений — он обычный молодой человек, который в трудный момент выбирает честь. Пушкин показывает: именно такие люди и держат мир. Его эпиграф «Береги честь смолоду» — не просто слова. Это программа жизни, которую Гринёв воплотил.'] }
+        ]
+      },
+      {
+        id: 8,
+        title: 'Быть успешным и порядочным одновременно — это возможно?',
+        subtitle: 'Философское эссе на основе русской классической литературы',
+        plan: [
+          'Вступление. Постановка проблемы: конфликт успеха и порядочности.',
+          'Пример «успешного, но непорядочного» — Чичиков («Мёртвые души»).',
+          'Пример «порядочного, но несчастного» — Соня Мармеладова («Преступление и наказание»).',
+          'Есть ли герои, сочетающие оба качества? Пьер Безухов («Война и мир»).',
+          'Вывод. Авторский ответ и мой личный взгляд.'
+        ],
+        sections: [
+          { title: 'Вступление', text: ['В современном мире часто кажется, что успех и порядочность несовместимы: чтобы добиться высокого положения, нужно идти на компромисс с совестью. Но так ли это? Русская классическая литература ставила этот вопрос снова и снова — и давала разные, порой неожиданные ответы.'] },
+          { title: 'Успех без порядочности — путь Чичикова', text: ['Павел Иванович Чичиков из поэмы Гоголя «Мёртвые души» — блестящий пример человека, выбравшего успех любой ценой. Он умён, обаятелен, умеет расположить к себе любого собеседника. Но всё его «дело» строится на обмане: он покупает умерших крестьян, чтобы заложить их как живых. Гоголь показывает: такой «успех» — это пустота. За блестящей внешностью Чичикова нет ничего настоящего.'] },
+          { title: 'Порядочность без успеха — путь Сони', text: ['Соня Мармеладова из романа Достоевского «Преступление и наказание» — человек абсолютной порядочности в обстоятельствах, которые, казалось бы, не оставляют для неё места. Она бедна, унижена, живёт в страшных условиях. По меркам «успеха» — полная неудача. Но именно она сохраняет веру, сострадание и в итоге помогает Раскольникову прийти к покаянию. Её порядочность оказывается сильнее любого «успеха».'] },
+          { title: 'Возможно ли совместить? Пьер Безухов', text: ['Пьер Безухов в романе Толстого «Война и мир» ищет именно этого сочетания. Он богат, но не счастлив богатством. Он ищет смысл — и находит его не в карьере, а в любви, в дружбе, в служении. К финалу романа он становится и уважаемым человеком, и человеком с чистой совестью. Путь долгий и трудный, но Толстой говорит: он возможен.'] },
+          { title: 'Вывод', text: ['Быть успешным и порядочным одновременно — возможно. Но это требует иного понимания успеха: не как власти или богатства, а как внутреннего достоинства и уважения окружающих. Русская литература убеждает: подлинный успех неотделим от порядочности. А «успех» без неё — это всего лишь иллюзия.'] }
+        ]
+      },
+      {
+        id: 9,
+        title: 'Это произведение учит простым и вечным истинам',
+        subtitle: 'По повести А.С. Пушкина «Капитанская дочка» или рассказу Шолохова «Судьба человека»',
+        plan: [
+          'Вступление. Какое произведение выбрано и почему.',
+          'Первая «вечная истина» из произведения и её подтверждение.',
+          'Вторая «вечная истина» и её подтверждение.',
+          'Почему эти истины актуальны сегодня.',
+          'Вывод. Чему учит великая литература.'
+        ],
+        sections: [
+          { title: 'Вступление', text: ['Говорят, что великие произведения литературы не стареют, потому что говорят о вечном. Рассказ Михаила Шолохова «Судьба человека» — яркое тому подтверждение. Написанный в 1957 году, он и сегодня учит нас тому, что важно всегда и для каждого.'] },
+          { title: 'Первая истина: человек сильнее обстоятельств', text: ['Андрей Соколов теряет на войне всё, что было дорого. Но он не озлобляется и не сдаётся. Сцена допроса у Мюллера показывает: человеческий дух способен устоять перед любым насилием. Это первая и главная истина рассказа: обстоятельства могут сломать тело, но не душу — если сам человек не позволяет этому произойти.'] },
+          { title: 'Вторая истина: любовь возрождает к жизни', text: ['Встреча с Ванюшей возвращает Соколову смысл жизни. Он усыновляет мальчика — и в этом поступке больше мужества, чем в любом военном подвиге. Вторая вечная истина: любовь и забота о ближнем — единственное, что по-настоящему удерживает человека в жизни и делает её осмысленной.'] },
+          { title: 'Почему это актуально сегодня', text: ['Мы живём в мире, где стресс, потери и разочарования — часть повседневности. Шолохов говорит нам: потери — не конец. Главное — не замкнуться в себе, а найти того, кому нужна твоя забота. Это простая истина, но следовать ей непросто. И именно поэтому она вечная.'] },
+          { title: 'Вывод', text: ['Великая литература учит нас не правилам и не формулам — она учит нас быть людьми. «Судьба человека» напоминает: в самые тёмные времена именно простые истины — стойкость, любовь, забота — и держат мир.'] }
+        ]
+      },
+      {
+        id: 10,
+        title: 'Литература даёт нам возможность учиться на чужих ошибках',
+        subtitle: 'Философское эссе',
+        plan: [
+          'Вступление. Зачем мы читаем — и что нам даёт чужой опыт.',
+          'Пример 1: ошибка Раскольникова и её урок.',
+          'Пример 2: ошибка Обломова и её урок.',
+          'Как литература работает иначе, чем жизненный опыт.',
+          'Вывод. Литература как учитель без наказания.'
+        ],
+        sections: [
+          { title: 'Вступление', text: ['«Учиться на своих ошибках» — это дорогостоящий способ познавать жизнь. Литература предлагает нам другой путь: учиться на чужих ошибках, не расплачиваясь за них собственной судьбой. Великие писатели создавали героев, которые проходили через испытания вместо нас — и оставляли нам уроки.'] },
+          { title: 'Ошибка Раскольникова', text: ['Родион Раскольников в романе Достоевского «Преступление и наказание» совершает убийство, веря в свою теорию о «праве сильной личности». Он ошибается — и платит за это мучительным страданием и каторгой. Читая роман, мы проходим через это вместе с ним — и выходим с пониманием: никакая теория не оправдывает насилие над человеком. Этот урок усваивается навсегда — без того, чтобы нам самим совершать подобную ошибку.'] },
+          { title: 'Ошибка Обломова', text: ['Илья Ильич Обломов в романе Гончарова — пример другой ошибки: ошибки бездействия. Он умён, добр, чувствителен — но не может заставить себя жить. Он откладывает всё на потом. Читая «Обломова», мы видим, к чему приводит такой выбор — и, надеюсь, задумываемся о собственной жизни раньше, чем станет поздно.'] },
+          { title: 'Литература и жизненный опыт', text: ['Принципиальное отличие литературного опыта от жизненного в том, что за «ошибки» героев расплачиваются они, а не мы. Мы можем сочувствовать Анне Карениной, не бросаясь под поезд. Мы можем понять трагедию Чацкого, не пережив его разочарования. Литература даёт нам «примерить» чужую судьбу — и уйти целыми.'] },
+          { title: 'Вывод', text: ['Литература — это лучший учитель, потому что она учит без наказания. Каждый великий роман или рассказ — это урок, записанный кровью и болью героя. Наш долг как читателей — не пропустить этот урок.'] }
+        ]
+      },
+      {
+        id: 11,
+        title: 'Актуален ли роман А.С. Пушкина «Капитанская дочка» сегодня?',
+        subtitle: 'По роману А.С. Пушкина «Капитанская дочка» (1836)',
+        plan: [
+          'Вступление. Когда написан роман — и почему он не стареет.',
+          'Тема чести и долга: актуальна ли она сегодня?',
+          'Тема народного восстания и власти: параллели с современностью.',
+          'Образы Гринёва и Пугачёва — вечные человеческие типы.',
+          'Вывод. Пушкин и XXI век.'
+        ],
+        sections: [
+          { title: 'Вступление', text: ['Роман Александра Пушкина «Капитанская дочка» был написан почти два века назад — в 1836 году. Но читая его сегодня, невольно думаешь: а разве это история только XVIII века? Вопросы, которые ставит Пушкин, — о чести, о верности, о том, что такое власть и народ — не теряют актуальности.'] },
+          { title: 'Тема чести', text: ['«Береги честь смолоду» — эпиграф романа. Для Пушкина честь — это не абстракция, а конкретное поведение в конкретной ситуации. Гринёв не предаёт присягу, даже под угрозой смерти. Маша отказывается от выгодного положения ценой предательства любимого. Сегодня, когда мы часто видим, как люди идут на компромисс с совестью ради карьеры или безопасности, этот урок звучит особенно сильно.'] },
+          { title: 'Тема власти и народа', text: ['Пугачёв в романе — фигура неоднозначная. Он жесток, но и великодушен. Он самозванец, но в нём есть человеческое. Пушкин не делает из него ни злодея, ни героя — он показывает сложность. Тема народного недовольства, взрыва, поиска справедливости — вечна. Именно поэтому «Капитанская дочка» читается как живая история, а не музейный экспонат.'] },
+          { title: 'Вывод', text: ['Роман Пушкина актуален сегодня, потому что он говорит о природе человека — неизменной во все эпохи. Мы по-прежнему выбираем между честью и выгодой, между верностью и страхом. И роман напоминает нам, что этот выбор определяет, кем мы являемся.'] }
+        ]
+      },
+      {
+        id: 12,
+        title: 'Была ли у Башмачкина возможность изменить свою судьбу? (повесть Гоголя «Шинель»)',
+        subtitle: 'По повести Н.В. Гоголя «Шинель» (1842)',
+        plan: [
+          'Вступление. Акакий Акакиевич и его положение в обществе.',
+          'Факторы, ограничивавшие его свободу: среда, характер, система.',
+          'Моменты, когда он мог выбрать иначе — был ли такой шанс?',
+          'Что говорит нам Гоголь: авторская позиция.',
+          'Вывод. Судьба или выбор?'
+        ],
+        sections: [
+          { title: 'Вступление', text: ['Акакий Акакиевич Башмачкин — один из самых известных «маленьких людей» в русской литературе. Его жизнь — это жизнь без перемен: один и тот же стол, одна и та же работа, одно и то же унижение. Но был ли он обречён? Могло ли всё сложиться иначе — и если да, то в какой момент?'] },
+          { title: 'Что сковывало Башмачкина', text: ['Акакий Акакиевич был стянут со всех сторон: бедностью, социальным положением мелкого чиновника, равнодушием системы. Он родился в среде, которая не предполагала никакого роста. Его характер — мягкий, безответный, привыкший к унижению — тоже был сформирован этой средой. Гоголь показывает: «маленький человек» маленьким его делает не только общество, но и его собственная покорность.'] },
+          { title: 'Был ли шанс изменить судьбу', text: ['Теоретически — да. Когда молодой чиновник вдруг проникается состраданием к Башмачкину («Я есть твой брат»), это момент, когда что-то могло измениться. Когда шинель была наконец куплена и Акакий Акакиевич почувствовал себя живым — это тоже был шанс: шанс почувствовать, что он достоин большего. Но он не воспользовался им. Он не умел бороться — и не мог научиться, потому что никто никогда не учил его этому.'] },
+          { title: 'Авторская позиция', text: ['Гоголь не осуждает Башмачкина — он обвиняет систему. «Значительное лицо», к которому герой обращается за помощью, олицетворяет бюрократическое равнодушие, убивающее людей не пулями, а холодом. Гоголь говорит нам: в обществе, которое не видит «маленького человека», виноват не он.'] },
+          { title: 'Вывод', text: ['У Башмачкина был шанс изменить судьбу — но общество, в котором он жил, не давало ему инструментов для этого. Его трагедия — это не личная слабость, а социальная катастрофа. И именно это делает повесть Гоголя не просто грустной историей, но и социальным обвинением, актуальным по сей день.'] }
+        ]
+      }
+    ];
+
+    // ── LITERATURE BUILD ──
+    function buildLit() {
+      const list = document.getElementById('lit-list');
+      LIT.forEach(essay => {
+        const card = document.createElement('div');
+        card.className = 'lit-essay-card';
+        card.dataset.search = (essay.title + ' ' + essay.subtitle).toLowerCase();
+        const planHtml = essay.plan.map((p, i) => `<div class="lit-plan-item"><b>${i + 1}.</b> ${p}</div>`).join('');
+        const bodyHtml = essay.sections.map(s => `
+      <div class="lit-para-head">${s.title}</div>
+      ${s.text.map(p => `<p style="margin-bottom:8px;line-height:1.8">${p}</p>`).join('')}
+    `).join('');
+        card.innerHTML = `
+      <div class="lit-essay-head">
+        <div class="lit-essay-num">Тема ${essay.id}</div>
+        <div class="lit-essay-title">${essay.title}</div>
+        <svg class="card-chevron" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="lit-essay-body">
+        <div class="lit-source">${essay.subtitle}</div>
+        <div class="lit-plan" style="margin-top:10px">
+          <div class="lit-plan-title">План сочинения</div>
+          ${planHtml}
+        </div>
+        <div class="lit-body-block">${bodyHtml}</div>
+        <button class="lit-print-btn" onclick="doPrintEssay(${essay.id})">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          Распечатать сочинение
+        </button>
+      </div>`;
+        card.querySelector('.lit-essay-head').addEventListener('click', () => card.classList.toggle('expanded'));
+        list.appendChild(card);
+      });
+    }
+
+    document.getElementById('lit-search').addEventListener('input', function () {
+      const q = this.value.toLowerCase();
+      document.querySelectorAll('#lit-list .lit-essay-card').forEach(c => {
+        c.style.display = (!q || c.dataset.search.includes(q)) ? '' : 'none';
+      });
+    });
+
+    // SEARCH
+    document.getElementById('p-search').addEventListener('input', () => { pSelTicket = 0; updateTSel('p'); renderList('p'); });
+    document.getElementById('b-search').addEventListener('input', () => { bSelTicket = 0; updateTSel('b'); renderList('b'); });
+
+    // INIT
+    buildTSel('p'); buildTSel('b');
+    buildList('p'); buildList('b');
+    updateStats('p'); updateStats('b');
+    buildSchedule();
+    buildLit();
+    updateScheduleCountdowns();
+    setInterval(updateScheduleCountdowns, 1000);
+    updateCd(); setInterval(updateCd, 1000);
+  </script>
+</body>
+
+</html>
